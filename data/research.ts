@@ -21,6 +21,8 @@ export const research: InfoItem = {
     "Feature Selection and Explainable Machine Learning for Phishing Website Detection: A Comparative Study of Classification Models",
   detail:
     "Paper presented at the International Social Business Conference and Exhibition (ISBCE 2026), Albukhary International University, 13–15 October 2026. Co-author: Leelavathi Rajamanickam.",
+  description:
+    "The study compares classification models for detecting phishing websites, using feature selection and explainable machine learning.",
   feature: {
     src: "/certificates/isbce-presenting.jpg",
     alt: "Usman presenting his research at ISBCE 2026",
@@ -34,4 +36,19 @@ export const education: InfoItem = {
   detail: "Albukhary International University. Expected December 2027.",
 };
 
-export const researchAndEducation: InfoItem[] = [research, education];
+export const researchPage = {
+  title: "Research",
+  paperTitle: "Paper",
+  project: {
+    title: "Machine learning project",
+    /** Name in data/projects.ts. */
+    projectName: "NBA Rookie Career Prediction",
+    text: "Compared Logistic Regression (72.01% test accuracy) and a Decision Tree (69.03%) on 1,340 player records.",
+  },
+  interests: {
+    title: "Interests",
+    items: ["Explainable AI", "Cybersecurity", "Applied machine learning"],
+  },
+};
+
+export const homeResearchLink = { label: "See research", href: "/research" };

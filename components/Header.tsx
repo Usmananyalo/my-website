@@ -6,6 +6,8 @@ import { useEffect, useId, useState } from "react";
 const links = [
   { href: "/about", label: "About" },
   { href: "/projects", label: "Projects" },
+  { href: "/ventures", label: "Ventures" },
+  { href: "/research", label: "Research" },
   { href: "/experience", label: "Experience" },
   { href: "/achievements", label: "Achievements" },
   { href: "/contact", label: "Contact" },
@@ -46,14 +48,14 @@ export default function Header() {
           aria-expanded={open}
           aria-controls={menuId}
           onClick={() => setOpen((o) => !o)}
-          className="rounded border border-border px-3 py-1.5 text-sm text-foreground hover:bg-background-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent md:hidden"
+          className="rounded border border-border px-3 py-1.5 text-sm text-foreground hover:bg-background-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>
 
         <ul
           id={menuId}
-          className={`${open ? "flex" : "hidden"} w-full flex-col gap-3 md:flex md:w-auto md:flex-row md:gap-6`}
+          className={`${open ? "flex" : "hidden"} w-full flex-col gap-3 lg:flex lg:w-auto lg:flex-row lg:gap-6`}
         >
           {links.map((link) => (
             <li key={link.href}>

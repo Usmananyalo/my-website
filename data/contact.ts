@@ -1,7 +1,10 @@
 export const contact = {
-  heading: "Have a role or project in mind?",
+  heading: "Let's build, research or work on something together.",
   buttonLabel: "Email me",
-  intro: "The best way to reach me is by email.",
+  intro:
+    "I'm open to engineering roles, research collaboration, partnerships and client projects.",
+  /** Shown below the intro. */
+  note: "The best way to reach me is by email.",
   email: "Usmananyalousman@gmail.com",
 };
 

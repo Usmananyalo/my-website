@@ -23,6 +23,9 @@ export default function ContactPage() {
       <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
         {contact.intro}
       </p>
+      <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+        {contact.note}
+      </p>
 
       <dl className="mt-12 max-w-2xl border-b border-border">
         {links.map((link) => (

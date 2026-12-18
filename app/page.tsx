@@ -7,7 +7,9 @@ import { homeProjects } from "@/data/projects";
 import { profilePhoto } from "@/data/site";
 import { findImage } from "@/lib/images";
 import { skillGroups } from "@/data/skills";
-import { researchAndEducation } from "@/data/research";
+import { education, homeResearchLink, research } from "@/data/research";
+import { homeVenture } from "@/data/ventures";
+import { hero, homeSections } from "@/data/home";
 import { homeExperience } from "@/data/experience";
 import { contact } from "@/data/contact";
 
@@ -16,6 +18,30 @@ const focusRing =
 
 const sectionClass = "border-t border-border pt-16 pb-8 md:pt-24";
 const headingClass = "text-3xl font-semibold tracking-tight md:text-4xl";
+
+function SectionHeading({
+  id,
+  title,
+  link,
+}: {
+  id: string;
+  title: string;
+  link: { label: string; href: string };
+}) {
+  return (
+    <div className="flex flex-wrap items-baseline justify-between gap-4">
+      <h2 id={id} className={headingClass}>
+        {title}
+      </h2>
+      <Link
+        href={link.href}
+        className={`rounded font-medium text-accent underline underline-offset-4 hover:no-underline ${focusRing}`}
+      >
+        {link.label}
+      </Link>
+    </div>
+  );
+}
 
 export default function Home() {
   const photoSrc = findImage(profilePhoto.image);
@@ -28,12 +54,11 @@ export default function Home() {
         }`}
       >
         <div className="min-w-0">
-          <h1 className="max-w-4xl text-4xl leading-tight font-semibold tracking-tight sm:text-5xl md:text-6xl">
-            I build full-stack software and practical AI tools.
+          <h1 className="max-w-4xl text-4xl leading-tight font-semibold tracking-tight text-balance lg:text-6xl">
+            {hero.heading}
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
-            I&apos;m Usman, a Computer Science student at Albukhary
-            International University in Malaysia.
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-pretty text-muted">
+            {hero.text}
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <a
@@ -71,7 +96,7 @@ export default function Home() {
         className={`scroll-mt-8 ${sectionClass}`}
       >
         <h2 id="projects-heading" className={headingClass}>
-          Selected projects
+          {homeSections.projects}
         </h2>
         <div className="mt-10 grid gap-8 md:grid-cols-2">
           {homeProjects.map((project) => (
@@ -80,9 +105,34 @@ export default function Home() {
         </div>
       </section>
 
+      <section aria-labelledby="ventures-heading" className={sectionClass}>
+        <SectionHeading id="ventures-heading" title={homeSections.ventures} link={homeVenture.link} />
+        <div className="mt-10 max-w-2xl">
+          <p className="text-xl font-semibold">
+            {homeVenture.venture.name}
+            <span className="font-normal text-muted">
+              {homeVenture.venture.role && ` · ${homeVenture.venture.role}`}
+              {homeVenture.venture.dates && (
+                <>
+                  , <span className="whitespace-nowrap">{homeVenture.venture.dates}</span>
+                </>
+              )}
+            </span>
+          </p>
+          <p className="mt-2 text-lg leading-relaxed text-pretty text-muted">{homeVenture.text}</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="research-heading" className={sectionClass}>
+        <SectionHeading id="research-heading" title={homeSections.research} link={homeResearchLink} />
+        <ul className="mt-10 grid gap-8 md:grid-cols-2">
+          <InfoCard item={research} />
+        </ul>
+      </section>
+
       <section aria-labelledby="skills-heading" className={sectionClass}>
         <h2 id="skills-heading" className={headingClass}>
-          What I work with
+          {homeSections.skills}
         </h2>
         <dl className="mt-10 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
           {skillGroups.map((group) => (
@@ -96,30 +146,22 @@ export default function Home() {
         </dl>
       </section>
 
-      <section aria-labelledby="research-heading" className={sectionClass}>
-        <h2 id="research-heading" className={headingClass}>
-          Research and education
-        </h2>
-        <ul className="mt-10 grid gap-8 md:grid-cols-2">
-          {researchAndEducation.map((item) => (
-            <InfoCard key={item.title} item={item} />
-          ))}
-        </ul>
+      <section aria-labelledby="experience-heading" className={sectionClass}>
+        <SectionHeading
+          id="experience-heading"
+          title={homeSections.experience}
+          link={{ label: "View all experience", href: "/experience" }}
+        />
+        <ExperienceList items={homeExperience} />
       </section>
 
-      <section aria-labelledby="experience-heading" className={sectionClass}>
-        <div className="flex flex-wrap items-baseline justify-between gap-4">
-          <h2 id="experience-heading" className={headingClass}>
-            Experience
-          </h2>
-          <Link
-            href="/experience"
-            className={`rounded font-medium text-accent underline underline-offset-4 hover:no-underline ${focusRing}`}
-          >
-            View all experience
-          </Link>
-        </div>
-        <ExperienceList items={homeExperience} />
+      <section aria-labelledby="education-heading" className={sectionClass}>
+        <h2 id="education-heading" className={headingClass}>
+          {homeSections.education}
+        </h2>
+        <ul className="mt-10 grid gap-8 md:grid-cols-2">
+          <InfoCard item={education} />
+        </ul>
       </section>
 
       <section
@@ -128,7 +170,7 @@ export default function Home() {
       >
         <h2
           id="contact-heading"
-          className="text-3xl font-semibold tracking-tight text-background md:text-4xl"
+          className="text-3xl font-semibold tracking-tight text-balance text-background md:text-4xl"
         >
           {contact.heading}
         </h2>
