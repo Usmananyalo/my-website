@@ -1,5 +1,6 @@
 import Image from "next/image";
-import type { Project } from "@/data/projects";
+import ItemLink from "@/components/ItemLink";
+import { clientCertificateLabel, type Project } from "@/data/projects";
 import { findImage } from "@/lib/images";
 
 type ProjectCardProps = {
@@ -40,6 +41,17 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           {project.name}
         </h3>
         <p className="max-w-2xl leading-relaxed text-muted">{project.description}</p>
+
+        {project.recognition && (
+          <div className="flex flex-col gap-2">
+            <p className="max-w-2xl leading-relaxed text-muted">{project.recognition.text}</p>
+            <ItemLink
+              label={clientCertificateLabel}
+              href={project.recognition.certificate}
+              context={project.name}
+            />
+          </div>
+        )}
 
         {project.tech && project.tech.length > 0 && (
           <ul aria-label="Technologies" className="flex flex-wrap gap-2">

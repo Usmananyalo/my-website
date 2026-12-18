@@ -1,5 +1,6 @@
 import Image from "next/image";
-import type { Project } from "@/data/projects";
+import ItemLink from "@/components/ItemLink";
+import { clientCertificateLabel, type Project } from "@/data/projects";
 import { bodyText } from "@/components/Editorial";
 import { findImage } from "@/lib/images";
 
@@ -33,11 +34,22 @@ function ProjectText({ project, large }: { project: Project; large?: boolean }) 
           ))}
         </ul>
       )}
-      {project.link && (
-        <a href={project.link} target="_blank" rel="noopener noreferrer" className={`mt-6 ${linkClass}`}>
-          Visit {project.name}
-          <span className="sr-only"> (opens in a new tab)</span>
-        </a>
+      {(project.link || project.recognition) && (
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-3">
+          {project.link && (
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              Visit {project.name}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+          {project.recognition && (
+            <ItemLink
+              label={clientCertificateLabel}
+              href={project.recognition.certificate}
+              context={project.name}
+            />
+          )}
+        </div>
       )}
     </div>
   );

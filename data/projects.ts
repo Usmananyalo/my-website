@@ -12,7 +12,15 @@ export type Project = {
   /** File name in public/images, without extension. */
   image?: string;
   imageAlt?: string;
+  /** Recognition from the client: a short line (shown on /projects) and the certificate picture in public/. */
+  recognition?: { text: string; certificate: string };
 };
+
+/** Label of the link to a client's certificate, on /projects and the homepage. */
+export const clientCertificateLabel = "View client certificate";
+
+/** DeeJas Diversia's Certificate of Appreciation. Also listed on /achievements. */
+export const deejasCertificate = "/certificates/deejas-appreciation.jpg";
 
 export const projectGroups: { id: ProjectGroup; title: string }[] = [
   { id: "main", title: "Selected projects" },
@@ -43,6 +51,10 @@ export const projects: Project[] = [
     link: "https://deejas-diversia.vercel.app/",
     image: "deejas",
     imageAlt: "Screenshot of the DeeJas Diversia website",
+    recognition: {
+      text: "Recognised by the client for the design, development and deployment of the website.",
+      certificate: deejasCertificate,
+    },
   },
   {
     name: "Career Compass",

@@ -1,8 +1,24 @@
 import { research, type InfoItem } from "@/data/research";
+import { deejasCertificate } from "@/data/projects";
 
 // Add one entry to a list below to add one item to the Achievements page.
 
 export const researchPresentations: InfoItem[] = [research];
+
+export const clientRecognition: InfoItem[] = [
+  {
+    label: "DeeJas Diversia",
+    title: "Certificate of Appreciation",
+    // No date: the certificate does not show one.
+    detail:
+      "For the design, development and deployment of the official business website. Signed by Khadija Yusha'u Jibril, Founder and CEO.",
+    image: {
+      src: deejasCertificate,
+      alt: "Certificate of Appreciation from DeeJas Diversia to Usman Anyalo Usman",
+    },
+    link: { label: "View certificate", href: deejasCertificate },
+  },
+];
 
 export const certifications: InfoItem[] = [
   {
@@ -116,6 +132,7 @@ export const activities: InfoItem[] = [
 
 export const achievementGroups = [
   { id: "research", title: "Research", items: researchPresentations },
+  { id: "client-recognition", title: "Client recognition", items: clientRecognition },
   { id: "certifications", title: "Certifications", items: certifications },
   { id: "activities", title: "Activities and events", items: activities },
 ];
