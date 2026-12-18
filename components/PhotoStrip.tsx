@@ -1,13 +1,14 @@
 import Image from "next/image";
-import { imageSize } from "@/lib/images";
+import { getImageSize } from "@/lib/images";
 
 type Photo = { src: string; alt: string };
 
 /** Small photos at their natural shape (never enlarged). Click opens the full picture. */
-export default function PhotoStrip({ photos }: { photos: Photo[] }) {
-  const available = photos
-    .map((photo) => ({ ...photo, size: imageSize(photo.src) }))
-    .filter((photo) => photo.size !== null);
+export default async function PhotoStrip({ photos }: { photos: Photo[] }) {
+  const withSizes = await Promise.all(
+    photos.map(async (photo) => ({ ...photo, size: await getImageSize(photo.src) })),
+  );
+  const available = withSizes.filter((photo) => photo.size !== null);
 
   if (available.length === 0) return null;
 

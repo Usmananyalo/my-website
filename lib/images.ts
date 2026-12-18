@@ -64,3 +64,9 @@ export function imageSize(src: string): { width: number; height: number } | null
   }
   return null;
 }
+
+/** Cached version of imageSize, safe to call while a page is being prerendered. */
+export async function getImageSize(src: string) {
+  "use cache";
+  return imageSize(src);
+}

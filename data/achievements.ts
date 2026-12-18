@@ -1,16 +1,8 @@
-import type { InfoItem } from "@/data/research";
+import { research, type InfoItem } from "@/data/research";
 
 // Add one entry to a list below to add one item to the Achievements page.
 
-export const researchPresentations: InfoItem[] = [
-  {
-    label: "ISBCE 2026",
-    title:
-      "Feature Selection and Explainable Machine Learning for Phishing Website Detection: A Comparative Study of Classification Models",
-    date: "13–15 October 2026",
-    detail: "Presented with co-author Leelavathi Rajamanickam.",
-  },
-];
+export const researchPresentations: InfoItem[] = [research];
 
 export const certifications: InfoItem[] = [
   {

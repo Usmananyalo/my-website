@@ -11,13 +11,21 @@ export type InfoItem = {
   image?: { src: string; alt: string };
   /** Event photos in public/, shown small; a click opens the full picture. Missing files are skipped. */
   photos?: { src: string; alt: string }[];
+  /** One photo shown beside the text (below it on phones), never enlarged. The card spans the full row. */
+  feature?: { src: string; alt: string };
 };
 
 export const research: InfoItem = {
   label: "Research",
   title:
-    "Feature Selection and Explainable Machine Learning for Phishing Website Detection",
-  detail: "Presented collaborative research at ISBCE 2026, October 2026.",
+    "Feature Selection and Explainable Machine Learning for Phishing Website Detection: A Comparative Study of Classification Models",
+  detail:
+    "Paper presented at the International Social Business Conference and Exhibition (ISBCE 2026), Albukhary International University, 13–15 October 2026. Co-author: Leelavathi Rajamanickam.",
+  feature: {
+    src: "/certificates/isbce-presenting.jpg",
+    alt: "Usman presenting his research at ISBCE 2026",
+  },
+  link: { label: "View certificate", href: "/certificates/isbce-2026.jpg" },
 };
 
 export const education: InfoItem = {

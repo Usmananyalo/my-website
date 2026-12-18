@@ -41,7 +41,7 @@ export const projects: Project[] = [
     group: "main",
     tech: ["Next.js", "Tailwind CSS", "Supabase"],
     link: "https://deejas-diversia.vercel.app/",
-    image: "deejas-diversia",
+    image: "deejas",
     imageAlt: "Screenshot of the DeeJas Diversia website",
   },
   {
