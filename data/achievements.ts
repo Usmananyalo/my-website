@@ -1,13 +1,68 @@
 import type { InfoItem } from "@/data/research";
 
+// Add one entry to a list below to add one item to the Achievements page.
+
+export const researchPresentations: InfoItem[] = [
+  {
+    label: "ISBCE 2026",
+    title:
+      "Feature Selection and Explainable Machine Learning for Phishing Website Detection: A Comparative Study of Classification Models",
+    date: "13–15 October 2026",
+    detail: "Presented with co-author Leelavathi Rajamanickam.",
+  },
+];
+
 export const certifications: InfoItem[] = [
   {
     label: "Python Institute",
     title: "PCEP – Certified Entry-Level Python Programmer",
+    date: "October 2026",
     detail: "Exam score 97%.",
+    link: { label: "Verify credential", href: "https://lnkd.in/gC_T42RV" },
+  },
+  {
+    label: "MIMOS / Malaysia Blockchain Infrastructure",
+    title: "Blockchain and Digital Trust: Beyond Cryptocurrency",
+    date: "September 2026",
   },
   {
     label: "Google / Coursera",
     title: "Google IT Support Professional Certificate",
+    date: "August 2026",
   },
+];
+
+export const activities: InfoItem[] = [
+  {
+    label: "Talentbank",
+    title: "Penang Career Fair",
+    date: "August 2026",
+    detail: "Attended.",
+  },
+  {
+    title: "UUM Career Fair",
+    date: "May 2026",
+    detail: "Represented AIU.",
+  },
+  {
+    label: "Cybersecurity Week 2026, AIU",
+    title: "CTF Competition",
+    detail: "Participant. Certificate of Appreciation.",
+  },
+  {
+    label: "AI and Web3 event",
+    title: "ChainVibe KL 2026",
+    detail: "Attended.",
+  },
+  {
+    title: "I-Future UUM International Young Future Leaders Summit",
+    date: "June 2025",
+    detail: "Selected by AIU to participate.",
+  },
+];
+
+export const achievementGroups = [
+  { id: "research", title: "Research", items: researchPresentations },
+  { id: "certifications", title: "Certifications", items: certifications },
+  { id: "activities", title: "Activities and events", items: activities },
 ];

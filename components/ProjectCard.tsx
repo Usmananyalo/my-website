@@ -7,7 +7,7 @@ type ProjectCardProps = {
 };
 
 export default function ProjectCard({ project }: ProjectCardProps) {
-  const imageSrc = findImage(project.image);
+  const imageSrc = project.image ? findImage(project.image) : null;
   const large = project.featured;
   const sideBySide = large && imageSrc;
 
@@ -25,7 +25,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         >
           <Image
             src={imageSrc}
-            alt={project.imageAlt}
+            alt={project.imageAlt ?? `Screenshot of ${project.name}`}
             fill
             sizes={large ? "(min-width: 768px) 690px, 100vw" : "(min-width: 768px) 560px, 100vw"}
             className="object-cover object-top"
@@ -41,16 +41,18 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         </h3>
         <p className="max-w-2xl leading-relaxed text-muted">{project.description}</p>
 
-        <ul aria-label="Technologies" className="flex flex-wrap gap-2">
-          {project.tech.map((item) => (
-            <li
-              key={item}
-              className="rounded border border-border px-2 py-1 text-sm text-foreground"
-            >
-              {item}
-            </li>
-          ))}
-        </ul>
+        {project.tech && project.tech.length > 0 && (
+          <ul aria-label="Technologies" className="flex flex-wrap gap-2">
+            {project.tech.map((item) => (
+              <li
+                key={item}
+                className="rounded border border-border px-2 py-1 text-sm text-foreground"
+              >
+                {item}
+              </li>
+            ))}
+          </ul>
+        )}
 
         {project.link && (
           <a

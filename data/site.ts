@@ -15,7 +15,8 @@ export const pageDescriptions = {
   projects:
     "Projects by Usman Anyalo Usman, including client work, prototypes and machine learning.",
   experience: "Work and leadership experience of Usman Anyalo Usman.",
-  achievements: "Research and certifications of Usman Anyalo Usman.",
+  achievements:
+    "Research, certifications, activities and events of Usman Anyalo Usman.",
   contact: "Contact Usman Anyalo Usman by email, GitHub or LinkedIn.",
 };
 

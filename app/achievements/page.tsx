@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
-import { pageDescriptions } from "@/data/site";
 import PageTitle from "@/components/PageTitle";
 import InfoCard from "@/components/InfoCard";
-import { research } from "@/data/research";
-import { certifications } from "@/data/achievements";
+import { achievementGroups } from "@/data/achievements";
+import { pageDescriptions } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Achievements",
@@ -13,32 +12,27 @@ export const metadata: Metadata = {
 const headingClass = "text-3xl font-semibold tracking-tight md:text-4xl";
 
 export default function AchievementsPage() {
+  const groups = achievementGroups.filter((group) => group.items.length > 0);
+
   return (
     <>
       <PageTitle>Achievements</PageTitle>
-
-      <section aria-labelledby="research-heading" className="mt-12 md:mt-16">
-        <h2 id="research-heading" className={headingClass}>
-          Research
-        </h2>
-        <ul className="mt-10 grid gap-8 md:grid-cols-2">
-          <InfoCard item={research} />
-        </ul>
-      </section>
-
-      <section
-        aria-labelledby="certifications-heading"
-        className="mt-16 md:mt-24"
-      >
-        <h2 id="certifications-heading" className={headingClass}>
-          Certifications
-        </h2>
-        <ul className="mt-10 grid gap-8 md:grid-cols-2">
-          {certifications.map((item) => (
-            <InfoCard key={item.title} item={item} />
-          ))}
-        </ul>
-      </section>
+      {groups.map((group, index) => (
+        <section
+          key={group.id}
+          aria-labelledby={`${group.id}-heading`}
+          className={index === 0 ? "mt-12 md:mt-16" : "mt-16 md:mt-24"}
+        >
+          <h2 id={`${group.id}-heading`} className={headingClass}>
+            {group.title}
+          </h2>
+          <ul className="mt-10 grid gap-8 md:grid-cols-2">
+            {group.items.map((item) => (
+              <InfoCard key={item.title} item={item} />
+            ))}
+          </ul>
+        </section>
+      ))}
     </>
   );
 }

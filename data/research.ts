@@ -1,7 +1,10 @@
 export type InfoItem = {
-  label: string;
+  /** Small text above the title, e.g. the issuer or organiser. */
+  label?: string;
   title: string;
+  date?: string;
   detail?: string;
+  link?: { label: string; href: string };
 };
 
 export const research: InfoItem = {
