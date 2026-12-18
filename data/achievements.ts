@@ -65,14 +65,24 @@ export const activities: InfoItem[] = [
     detail: "Attended.",
   },
   {
-    title: "UUM Career Fair",
-    date: "May 2026",
+    title: "UUM Career Fair 2026",
+    date: "18 May 2026",
     detail: "Represented AIU.",
+    image: {
+      src: "/certificates/uum-career-fair-2026.jpg",
+      alt: "Usman Anyalo Usman at UUM Career Fair 2026",
+      kind: "photo",
+    },
+    link: {
+      label: "View photo",
+      href: "/certificates/uum-career-fair-2026.jpg",
+    },
   },
   {
     label: "Cybersecurity Week 2026, AIU",
     title: "CTF Competition",
-    detail: "Participant. Certificate of Appreciation.",
+    detail: "Participant.",
+    link: { label: "View certificate", href: "/certificates/ctf-2026.jpg" },
   },
   {
     label: "AI and Web3 event",
@@ -80,9 +90,14 @@ export const activities: InfoItem[] = [
     detail: "Attended.",
   },
   {
-    title: "I-Future UUM International Young Future Leaders Summit",
-    date: "June 2025",
-    detail: "Selected by AIU to participate.",
+    label: "Universiti Utara Malaysia",
+    title: "I-Future UUM 2025: International Young Future Leaders Summit",
+    date: "19 June 2025",
+    detail: "Participant, selected by AIU.",
+    link: {
+      label: "View certificate",
+      href: "/certificates/ifuture-uum-2025.jpg",
+    },
   },
 ];
 

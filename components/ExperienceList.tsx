@@ -1,3 +1,4 @@
+import ItemLink from "@/components/ItemLink";
 import type { ExperienceItem } from "@/data/experience";
 
 type ExperienceListProps = {
@@ -23,6 +24,14 @@ export default function ExperienceList({
               <p className="mt-2 max-w-2xl leading-relaxed text-muted">
                 {item.description}
               </p>
+            )}
+            {showDescriptions && item.link && (
+              <ItemLink
+                label={item.link.label}
+                href={item.link.href}
+                context={`${item.role}, ${item.organization}`}
+                className="mt-3 inline-block"
+              />
             )}
           </div>
           {item.dates && (

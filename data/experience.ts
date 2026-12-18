@@ -3,6 +3,8 @@ export type ExperienceItem = {
   organization: string;
   dates?: string;
   description?: string;
+  /** e.g. { label: "View certificate", href: "/certificates/file.jpg" } */
+  link?: { label: string; href: string };
   showOnHome?: boolean;
 };
 
@@ -57,5 +59,14 @@ export const leadership: ExperienceItem[] = [
     role: "Community Outreach and Collaboration Committee Member",
     organization: "School of Computing and Informatics, AIU",
     dates: "Dec 2025 – Dec 2026",
+  },
+  {
+    role: "Committee Member",
+    organization: "Cybersecurity Week 2026, AIU",
+    description: "Helped deliver the university's Cybersecurity Week.",
+    link: {
+      label: "View certificate",
+      href: "/certificates/cybersecurity-week-committee-2026.jpg",
+    },
   },
 ];

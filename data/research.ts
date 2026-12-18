@@ -6,7 +6,7 @@ export type InfoItem = {
   detail?: string;
   link?: { label: string; href: string };
   /** Picture in public/, e.g. "/certificates/pcep.jpg". Hidden if the file is missing. */
-  image?: { src: string; alt: string };
+  image?: { src: string; alt: string; kind?: "certificate" | "photo" };
 };
 
 export const research: InfoItem = {

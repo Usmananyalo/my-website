@@ -4,7 +4,7 @@ export const siteUrl = "https://example.com";
 export const siteName = "Usman Anyalo Usman";
 
 export const profilePhoto = {
-  image: "profile",
+  image: "usman",
   alt: "Portrait of Usman Anyalo Usman",
 };
 

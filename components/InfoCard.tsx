@@ -1,9 +1,11 @@
 import Image from "next/image";
+import ItemLink from "@/components/ItemLink";
 import type { InfoItem } from "@/data/research";
 import { publicFile } from "@/lib/images";
 
 export default function InfoCard({ item }: { item: InfoItem }) {
   const imageSrc = item.image ? publicFile(item.image.src) : null;
+  const isPhoto = item.image?.kind === "photo";
 
   return (
     <li className="flex min-w-0 flex-col rounded-lg border border-border p-6 md:p-8">
@@ -14,7 +16,7 @@ export default function InfoCard({ item }: { item: InfoItem }) {
             alt={item.image.alt}
             fill
             sizes="(min-width: 768px) 500px, 100vw"
-            className="object-contain"
+            className={isPhoto ? "object-cover object-[center_20%]" : "object-contain"}
           />
         </div>
       )}
@@ -29,15 +31,12 @@ export default function InfoCard({ item }: { item: InfoItem }) {
         <p className="mt-3 leading-relaxed text-muted">{item.detail}</p>
       )}
       {item.link && (
-        <a
+        <ItemLink
+          label={item.link.label}
           href={item.link.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="mt-4 self-start rounded font-medium text-accent underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-        >
-          {item.link.label}
-          <span className="sr-only">: {item.title} (opens in a new tab)</span>
-        </a>
+          context={item.title}
+          className="mt-4"
+        />
       )}
     </li>
   );
