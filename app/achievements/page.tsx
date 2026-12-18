@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageDescriptions } from "@/data/site";
 import PageTitle from "@/components/PageTitle";
 import InfoCard from "@/components/InfoCard";
 import { research } from "@/data/research";
@@ -6,6 +7,7 @@ import { certifications } from "@/data/achievements";
 
 export const metadata: Metadata = {
   title: "Achievements",
+  description: pageDescriptions.achievements,
 };
 
 const headingClass = "text-3xl font-semibold tracking-tight md:text-4xl";

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
+import { pageDescriptions } from "@/data/site";
 import PageTitle from "@/components/PageTitle";
 import ExperienceList from "@/components/ExperienceList";
 import { leadership, work } from "@/data/experience";
 
 export const metadata: Metadata = {
   title: "Experience",
+  description: pageDescriptions.experience,
 };
 
 const headingClass = "text-3xl font-semibold tracking-tight md:text-4xl";

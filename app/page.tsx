@@ -1,8 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
 import InfoCard from "@/components/InfoCard";
 import ExperienceList from "@/components/ExperienceList";
-import { projects } from "@/data/projects";
+import { homeProjects } from "@/data/projects";
+import { profilePhoto } from "@/data/site";
+import { findImage } from "@/lib/images";
 import { skillGroups } from "@/data/skills";
 import { researchAndEducation } from "@/data/research";
 import { homeExperience } from "@/data/experience";
@@ -15,11 +18,17 @@ const sectionClass = "border-t border-border pt-16 pb-8 md:pt-24";
 const headingClass = "text-3xl font-semibold tracking-tight md:text-4xl";
 
 export default function Home() {
+  const photoSrc = findImage(profilePhoto.image);
+
   return (
     <>
-      <section className="grid items-center gap-10 py-8 md:grid-cols-[3fr_2fr] md:gap-16 md:py-16">
+      <section
+        className={`grid items-center gap-10 py-8 md:gap-16 md:py-16 ${
+          photoSrc ? "md:grid-cols-[3fr_2fr]" : ""
+        }`}
+      >
         <div className="min-w-0">
-          <h1 className="text-4xl leading-tight font-semibold tracking-tight sm:text-5xl md:text-6xl">
+          <h1 className="max-w-4xl text-4xl leading-tight font-semibold tracking-tight sm:text-5xl md:text-6xl">
             I build full-stack software and practical AI tools.
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
@@ -42,13 +51,18 @@ export default function Home() {
           </div>
         </div>
 
-        <div
-          role="img"
-          aria-label="Photo placeholder"
-          className="flex aspect-[4/5] w-full max-w-sm items-center justify-center justify-self-center rounded-lg border border-border bg-background-soft text-sm text-muted md:max-w-none"
-        >
-          Your photo
-        </div>
+        {photoSrc && (
+          <div className="relative aspect-[4/5] w-full max-w-sm justify-self-center overflow-hidden rounded-lg border border-border bg-background-soft md:max-w-none">
+            <Image
+              src={photoSrc}
+              alt={profilePhoto.alt}
+              fill
+              sizes="(min-width: 768px) 440px, 384px"
+              className="object-cover"
+              priority
+            />
+          </div>
+        )}
       </section>
 
       <section
@@ -60,7 +74,7 @@ export default function Home() {
           Selected projects
         </h2>
         <div className="mt-10 grid gap-8 md:grid-cols-2">
-          {projects.map((project) => (
+          {homeProjects.map((project) => (
             <ProjectCard key={project.name} project={project} />
           ))}
         </div>

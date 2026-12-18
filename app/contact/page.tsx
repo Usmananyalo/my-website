@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
+import { pageDescriptions } from "@/data/site";
 import PageTitle from "@/components/PageTitle";
 import { contact, socialLinks } from "@/data/contact";
 
 export const metadata: Metadata = {
   title: "Contact",
+  description: pageDescriptions.contact,
 };
 
 const links = [

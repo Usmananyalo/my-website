@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import { pageDescriptions, siteName, siteUrl } from "@/data/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -10,11 +11,12 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
-    template: "%s | Usman Anyalo Usman",
-    default: "Usman Anyalo Usman",
+    template: `%s | ${siteName}`,
+    default: siteName,
   },
-  description: "Portfolio of Usman Anyalo Usman.",
+  description: pageDescriptions.home,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

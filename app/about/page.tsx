@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
+import PageTitle from "@/components/PageTitle";
+import { aboutParagraphs } from "@/data/about";
+import { pageDescriptions } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About",
+  description: pageDescriptions.about,
 };
 
 export default function AboutPage() {
   return (
     <>
-      <h1 className="text-3xl font-semibold">About</h1>
-      <p className="mt-4 text-muted">Content coming soon</p>
+      <PageTitle>About</PageTitle>
+      <div className="mt-8 max-w-2xl space-y-6 text-lg leading-relaxed text-muted">
+        {aboutParagraphs.map((paragraph) => (
+          <p key={paragraph}>{paragraph}</p>
+        ))}
+      </div>
     </>
   );
 }
