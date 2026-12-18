@@ -7,8 +7,10 @@ export type InfoItem = {
   /** Longer text shown below the detail. */
   description?: string;
   link?: { label: string; href: string };
-  /** Picture in public/, e.g. "/certificates/pcep.jpg". Hidden if the file is missing. */
-  image?: { src: string; alt: string; kind?: "certificate" | "photo" };
+  /** Certificate picture in public/, e.g. "/certificates/pcep.jpg". Hidden if the file is missing. */
+  image?: { src: string; alt: string };
+  /** Event photos in public/, shown small; a click opens the full picture. Missing files are skipped. */
+  photos?: { src: string; alt: string }[];
 };
 
 export const research: InfoItem = {

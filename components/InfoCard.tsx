@@ -1,11 +1,11 @@
 import Image from "next/image";
 import ItemLink from "@/components/ItemLink";
+import PhotoStrip from "@/components/PhotoStrip";
 import type { InfoItem } from "@/data/research";
 import { publicFile } from "@/lib/images";
 
 export default function InfoCard({ item }: { item: InfoItem }) {
   const imageSrc = item.image ? publicFile(item.image.src) : null;
-  const isPhoto = item.image?.kind === "photo";
 
   return (
     <li className="flex min-w-0 flex-col rounded-lg border border-border p-6 md:p-8">
@@ -16,10 +16,11 @@ export default function InfoCard({ item }: { item: InfoItem }) {
             alt={item.image.alt}
             fill
             sizes="(min-width: 768px) 500px, 100vw"
-            className={isPhoto ? "object-cover object-[center_20%]" : "object-contain"}
+            className="object-contain"
           />
         </div>
       )}
+      {item.photos && <PhotoStrip photos={item.photos} />}
       {item.label && <p className="text-sm text-muted">{item.label}</p>}
       <h3
         className={`text-xl font-semibold leading-snug ${item.label ? "mt-3" : ""}`}

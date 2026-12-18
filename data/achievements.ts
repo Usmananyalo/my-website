@@ -59,20 +59,29 @@ export const certifications: InfoItem[] = [
 
 export const activities: InfoItem[] = [
   {
-    label: "Talentbank",
-    title: "Penang Career Fair",
-    date: "August 2026",
-    detail: "Attended.",
+    label: "Talentbank · Penang Marriott Hotel",
+    title: "Penang Career Fair 2026",
+    date: "1 August 2026",
+    detail: "Attendee.",
+    description:
+      "Met employers and explored careers across different industries.",
+    photos: [
+      {
+        src: "/certificates/penang-career-fair-2026.jpg",
+        alt: "Usman at the Penang Career Fair 2026",
+      },
+    ],
   },
   {
     title: "UUM Career Fair 2026",
     date: "18 May 2026",
     detail: "Represented AIU.",
-    image: {
-      src: "/certificates/uum-career-fair-2026.jpg",
-      alt: "Usman Anyalo Usman at UUM Career Fair 2026",
-      kind: "photo",
-    },
+    photos: [
+      {
+        src: "/certificates/uum-career-fair-2026.jpg",
+        alt: "Usman Anyalo Usman at UUM Career Fair 2026",
+      },
+    ],
     link: {
       label: "View photo",
       href: "/certificates/uum-career-fair-2026.jpg",
@@ -90,15 +99,16 @@ export const activities: InfoItem[] = [
     detail: "Attendee.",
     description:
       "A two-day AI and Web3 event for builders, held during the Malaysia Blockchain Week season. Sessions covered AI, blockchain, digital infrastructure and startups.",
-    image: {
-      src: "/certificates/chainvibe-kl-2026.jpg",
-      alt: "ChainVibe KL event screen",
-      kind: "photo",
-    },
-    link: {
-      label: "View photo",
-      href: "/certificates/chainvibe-kl-2026.jpg",
-    },
+    photos: [
+      {
+        src: "/certificates/chainvibe-stage.jpg",
+        alt: "Usman on stage at ChainVibe KL 2026",
+      },
+      {
+        src: "/certificates/chainvibe-kl-2026.jpg",
+        alt: "ChainVibe KL event screen",
+      },
+    ],
   },
   {
     label: "Universiti Utara Malaysia",
