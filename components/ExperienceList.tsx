@@ -1,0 +1,35 @@
+import type { ExperienceItem } from "@/data/experience";
+
+type ExperienceListProps = {
+  items: ExperienceItem[];
+  showDescriptions?: boolean;
+};
+
+export default function ExperienceList({
+  items,
+  showDescriptions = false,
+}: ExperienceListProps) {
+  return (
+    <ul className="mt-10 border-b border-border">
+      {items.map((item) => (
+        <li
+          key={`${item.role}-${item.organization}`}
+          className="flex flex-col gap-1 border-t border-border py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
+        >
+          <div className="min-w-0">
+            <h3 className="font-semibold">{item.role}</h3>
+            <p className="text-muted">{item.organization}</p>
+            {showDescriptions && item.description && (
+              <p className="mt-2 max-w-2xl leading-relaxed text-muted">
+                {item.description}
+              </p>
+            )}
+          </div>
+          {item.dates && (
+            <p className="shrink-0 text-sm text-muted">{item.dates}</p>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
+}

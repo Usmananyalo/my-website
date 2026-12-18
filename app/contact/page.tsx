@@ -1,14 +1,45 @@
 import type { Metadata } from "next";
+import PageTitle from "@/components/PageTitle";
+import { contact, socialLinks } from "@/data/contact";
 
 export const metadata: Metadata = {
   title: "Contact",
 };
 
+const links = [
+  { label: "Email", href: `mailto:${contact.email}`, text: contact.email },
+  ...socialLinks.map((link) => ({
+    ...link,
+    text: link.href.replace(/^https:\/\/(www\.)?/, ""),
+  })),
+];
+
 export default function ContactPage() {
   return (
     <>
-      <h1 className="text-3xl font-semibold">Contact</h1>
-      <p className="mt-4 text-muted">Content coming soon</p>
+      <PageTitle>Contact</PageTitle>
+      <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+        {contact.intro}
+      </p>
+
+      <dl className="mt-12 max-w-2xl border-b border-border">
+        {links.map((link) => (
+          <div
+            key={link.label}
+            className="flex flex-col gap-1 border-t border-border py-5 sm:flex-row sm:items-baseline sm:gap-6"
+          >
+            <dt className="font-semibold sm:w-32 sm:shrink-0">{link.label}</dt>
+            <dd className="min-w-0">
+              <a
+                href={link.href}
+                className="rounded break-all text-accent underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+              >
+                {link.text}
+              </a>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </>
   );
 }

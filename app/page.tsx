@@ -1,9 +1,11 @@
 import Link from "next/link";
 import ProjectCard from "@/components/ProjectCard";
+import InfoCard from "@/components/InfoCard";
+import ExperienceList from "@/components/ExperienceList";
 import { projects } from "@/data/projects";
 import { skillGroups } from "@/data/skills";
 import { researchAndEducation } from "@/data/research";
-import { experience } from "@/data/experience";
+import { homeExperience } from "@/data/experience";
 import { contact } from "@/data/contact";
 
 const focusRing =
@@ -86,16 +88,7 @@ export default function Home() {
         </h2>
         <ul className="mt-10 grid gap-8 md:grid-cols-2">
           {researchAndEducation.map((item) => (
-            <li
-              key={item.title}
-              className="min-w-0 rounded-lg border border-border p-6 md:p-8"
-            >
-              <p className="text-sm text-muted">{item.label}</p>
-              <h3 className="mt-3 text-xl font-semibold leading-snug">
-                {item.title}
-              </h3>
-              <p className="mt-3 leading-relaxed text-muted">{item.detail}</p>
-            </li>
+            <InfoCard key={item.title} item={item} />
           ))}
         </ul>
       </section>
@@ -112,20 +105,7 @@ export default function Home() {
             View all experience
           </Link>
         </div>
-        <ul className="mt-10 border-b border-border">
-          {experience.map((item) => (
-            <li
-              key={`${item.role}-${item.organization}`}
-              className="flex flex-col gap-1 border-t border-border py-5 sm:flex-row sm:items-baseline sm:justify-between sm:gap-6"
-            >
-              <div className="min-w-0">
-                <h3 className="font-semibold">{item.role}</h3>
-                <p className="text-muted">{item.organization}</p>
-              </div>
-              <p className="shrink-0 text-sm text-muted">{item.dates}</p>
-            </li>
-          ))}
-        </ul>
+        <ExperienceList items={homeExperience} />
       </section>
 
       <section
