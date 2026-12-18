@@ -1,8 +1,23 @@
+import Image from "next/image";
 import type { InfoItem } from "@/data/research";
+import { publicFile } from "@/lib/images";
 
 export default function InfoCard({ item }: { item: InfoItem }) {
+  const imageSrc = item.image ? publicFile(item.image.src) : null;
+
   return (
     <li className="flex min-w-0 flex-col rounded-lg border border-border p-6 md:p-8">
+      {item.image && imageSrc && (
+        <div className="relative mb-6 aspect-[1600/1132] overflow-hidden rounded border border-border bg-background-soft">
+          <Image
+            src={imageSrc}
+            alt={item.image.alt}
+            fill
+            sizes="(min-width: 768px) 500px, 100vw"
+            className="object-contain"
+          />
+        </div>
+      )}
       {item.label && <p className="text-sm text-muted">{item.label}</p>}
       <h3
         className={`text-xl font-semibold leading-snug ${item.label ? "mt-3" : ""}`}

@@ -16,3 +16,8 @@ export function findImage(name: string): string | null {
   }
   return null;
 }
+
+/** Returns src if public/<src> exists, otherwise null. Checked at build time. */
+export function publicFile(src: string): string | null {
+  return fs.existsSync(path.join(process.cwd(), "public", src)) ? src : null;
+}

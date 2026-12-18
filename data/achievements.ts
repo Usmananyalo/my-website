@@ -16,14 +16,30 @@ export const certifications: InfoItem[] = [
   {
     label: "Python Institute",
     title: "PCEP – Certified Entry-Level Python Programmer",
-    date: "October 2026",
+    date: "5 October 2026",
     detail: "Exam score 97%.",
-    link: { label: "Verify credential", href: "https://lnkd.in/gC_T42RV" },
+    image: {
+      src: "/certificates/pcep.jpg",
+      alt: "PCEP – Certified Entry-Level Python Programmer certificate from Python Institute, issued to Usman Anyalo Usman",
+    },
+    link: {
+      label: "Verify credential",
+      href: "https://verify.openedg.org/?id=C0du.Cw1u.EHVA",
+    },
   },
   {
     label: "MIMOS / Malaysia Blockchain Infrastructure",
-    title: "Blockchain and Digital Trust: Beyond Cryptocurrency",
-    date: "September 2026",
+    title: "Preview of Blockchain & Digital Trust: Beyond Cryptocurrency",
+    date: "6 September 2026",
+    detail: "Certificate of Completion.",
+    image: {
+      src: "/certificates/blockchain-mimos.jpg",
+      alt: "Certificate of Completion for Preview of Blockchain & Digital Trust: Beyond Cryptocurrency, issued to Usman Anyalo Usman",
+    },
+    link: {
+      label: "Verify credential",
+      href: "https://certasign.malaysiablockchain.my/verify?id=CERT-20260910-449ED6",
+    },
   },
   {
     label: "Google / Coursera",
