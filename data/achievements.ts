@@ -85,9 +85,20 @@ export const activities: InfoItem[] = [
     link: { label: "View certificate", href: "/certificates/ctf-2026.jpg" },
   },
   {
-    label: "AI and Web3 event",
+    label: "Kuala Lumpur",
     title: "ChainVibe KL 2026",
-    detail: "Attended.",
+    detail: "Attendee.",
+    description:
+      "A two-day AI and Web3 event for builders, held during the Malaysia Blockchain Week season. Sessions covered AI, blockchain, digital infrastructure and startups.",
+    image: {
+      src: "/certificates/chainvibe-kl-2026.jpg",
+      alt: "ChainVibe KL event screen",
+      kind: "photo",
+    },
+    link: {
+      label: "View photo",
+      href: "/certificates/chainvibe-kl-2026.jpg",
+    },
   },
   {
     label: "Universiti Utara Malaysia",

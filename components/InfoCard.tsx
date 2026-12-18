@@ -30,6 +30,9 @@ export default function InfoCard({ item }: { item: InfoItem }) {
       {item.detail && (
         <p className="mt-3 leading-relaxed text-muted">{item.detail}</p>
       )}
+      {item.description && (
+        <p className="mt-3 leading-relaxed text-muted">{item.description}</p>
+      )}
       {item.link && (
         <ItemLink
           label={item.link.label}

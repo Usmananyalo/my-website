@@ -4,6 +4,8 @@ export type InfoItem = {
   title: string;
   date?: string;
   detail?: string;
+  /** Longer text shown below the detail. */
+  description?: string;
   link?: { label: string; href: string };
   /** Picture in public/, e.g. "/certificates/pcep.jpg". Hidden if the file is missing. */
   image?: { src: string; alt: string; kind?: "certificate" | "photo" };
