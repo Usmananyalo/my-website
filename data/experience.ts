@@ -3,16 +3,26 @@ export type ExperienceItem = {
   organization: string;
   dates?: string;
   description?: string;
-  /** e.g. { label: "View certificate", href: "/certificates/file.jpg" } */
+  /** A file in public/ or a page, e.g. { label: "View certificate", href: "/certificates/file.jpg" } */
   link?: { label: string; href: string };
   showOnHome?: boolean;
 };
 
 export const work: ExperienceItem[] = [
   {
+    role: "Software Engineer (Contract)",
+    organization: "UbuntuEducation (remote)",
+    dates: "May 2026 – Dec 2026",
+    description:
+      "Handled most of the development of an AI English-learning platform for web and Android, including AI chat, speech, the backend and more than 600 automated tests.",
+    link: { label: "See projects", href: "/projects" },
+  },
+  {
     role: "Freelance Software Developer",
     organization: "Remote",
-    description: "Builds web applications and AI features for clients.",
+    description:
+      "Hired directly by clients to build web applications. Delivered the DeeJas Diversia website, with online orders and a private dashboard.",
+    link: { label: "See projects", href: "/projects" },
     showOnHome: false,
   },
   {
@@ -33,6 +43,7 @@ export const work: ExperienceItem[] = [
     organization: "Albukhary International University",
     dates: "Mar – Jun 2026",
     description: "Supported students at the Learning Enhancement Centre.",
+    showOnHome: false,
   },
   {
     role: "Founder",
@@ -42,7 +53,7 @@ export const work: ExperienceItem[] = [
   },
 ];
 
-/** At most four jobs on the homepage. */
+/** At most four jobs on the homepage, in the order of `work`. */
 export const homeExperience = work.filter((item) => item.showOnHome !== false).slice(0, 4);
 
 export const leadership: ExperienceItem[] = [
@@ -54,6 +65,7 @@ export const leadership: ExperienceItem[] = [
   {
     role: "Developer and Exco of ICT",
     organization: "AIU Al-Qist Developer Team",
+    dates: "Nov 2025 – Dec 2026",
     description: "Helps build and maintain the club website.",
   },
   {
