@@ -59,7 +59,7 @@ export default function VenturesPage() {
   return (
     <>
       <PageTitle>Ventures</PageTitle>
-      <p className={`mt-6 ${bodyText}`}>{venturesPage.intro}</p>
+      <p className={`mt-4 ${bodyText}`}>{venturesPage.intro}</p>
 
       {groups.map((group) => (
         <Row key={group.type} id={`${group.type}-heading`} title={group.title}>

@@ -11,7 +11,7 @@ export default function ExperienceList({
   showDescriptions = false,
 }: ExperienceListProps) {
   return (
-    <ul className="mt-10 border-b border-border">
+    <ul className="mt-6 border-b border-border md:mt-8">
       {items.map((item) => (
         <li
           key={`${item.role}-${item.organization}`}
@@ -19,9 +19,9 @@ export default function ExperienceList({
         >
           <div className="min-w-0">
             <h3 className="font-semibold">{item.role}</h3>
-            <p className="text-muted">{item.organization}</p>
+            <p className="text-foreground">{item.organization}</p>
             {showDescriptions && item.description && (
-              <p className="mt-2 max-w-2xl leading-relaxed text-muted">
+              <p className="mt-2 max-w-2xl leading-relaxed text-foreground">
                 {item.description}
               </p>
             )}

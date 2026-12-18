@@ -1,4 +1,7 @@
 import { leadership as allLeadership } from "@/data/experience";
+import { deansList, degree } from "@/data/education";
+import { projects } from "@/data/projects";
+import { research } from "@/data/research";
 
 // Text for the About page. Leadership roles come from data/experience.ts.
 
@@ -13,6 +16,14 @@ export type AboutRow = {
   text: string;
   link?: { label: string; href: string };
 };
+
+/** Small project pictures under "What I build", from data/projects.ts. */
+export const buildProjects = ["UbuntuEducation", "DeeJas Diversia"]
+  .map((name) => projects.find((project) => project.name === name))
+  .filter((project) => project !== undefined);
+
+/** Photo beside "What I'm exploring": the ISBCE 2026 presentation. */
+export const exploringPhoto = research.feature;
 
 export const build: AboutRow = {
   id: "build",
@@ -58,8 +69,11 @@ export const leadership = {
 export const education: AboutRow = {
   id: "education",
   title: "Education",
-  text: "Bachelor of Computer Science, Albukhary International University. Expected graduation: December 2027.",
+  text: `${degree.title}, ${degree.institution}. Expected graduation: ${degree.expected}.`,
 };
+
+/** Shown under Education. */
+export const award = { title: deansList.title, detail: deansList.period };
 
 export const goingTo: AboutRow = {
   id: "going",

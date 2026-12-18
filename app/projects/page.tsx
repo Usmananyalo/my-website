@@ -26,12 +26,12 @@ export default function ProjectsPage() {
         <section
           key={group.id}
           aria-labelledby={`${group.id}-heading`}
-          className={index === 0 ? "mt-12 md:mt-16" : "mt-16 md:mt-24"}
+          className={index === 0 ? "mt-8 md:mt-10" : "mt-10 md:mt-14"}
         >
           <h2 id={`${group.id}-heading`} className={headingClass}>
             {group.title}
           </h2>
-          <div className="mt-10 grid gap-8 md:grid-cols-2">
+          <div className="mt-6 grid gap-6 md:mt-8 md:grid-cols-2 md:gap-8">
             {group.items.map((project) => (
               <ProjectCard key={project.name} project={project} />
             ))}

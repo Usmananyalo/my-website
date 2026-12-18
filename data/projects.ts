@@ -12,6 +12,8 @@ export type Project = {
   /** File name in public/images, without extension. */
   image?: string;
   imageAlt?: string;
+  /** Phone-width screen in public/images, without extension. Shown as a phone on a navy panel instead of `image`. */
+  phoneScreen?: string;
   /** Recognition from the client: a short line (shown on /projects) and the certificate picture in public/. */
   recognition?: { text: string; certificate: string };
 };
@@ -40,6 +42,7 @@ export const projects: Project[] = [
     featured: true,
     image: "ubuntueducation",
     imageAlt: "Screenshot of the UbuntuEducation platform",
+    phoneScreen: "ubuntueducation-app",
   },
   {
     name: "DeeJas Diversia",

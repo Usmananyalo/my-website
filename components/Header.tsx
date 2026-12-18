@@ -27,7 +27,7 @@ export default function Header() {
   }, [open]);
 
   const linkClass =
-    "rounded text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+    "rounded text-foreground hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
   return (
     <header className="border-b border-border bg-background">
@@ -48,14 +48,14 @@ export default function Header() {
           aria-expanded={open}
           aria-controls={menuId}
           onClick={() => setOpen((o) => !o)}
-          className="rounded border border-border px-3 py-1.5 text-sm text-foreground hover:bg-background-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent lg:hidden"
+          className="rounded border border-border px-3 py-1.5 text-sm text-foreground hover:bg-background-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent min-[960px]:hidden"
         >
           {open ? "Close" : "Menu"}
         </button>
 
         <ul
           id={menuId}
-          className={`${open ? "flex" : "hidden"} w-full flex-col gap-3 lg:flex lg:w-auto lg:flex-row lg:gap-6`}
+          className={`${open ? "flex" : "hidden"} w-full flex-col gap-3 min-[960px]:flex min-[960px]:w-auto min-[960px]:flex-row min-[960px]:gap-6`}
         >
           {links.map((link) => (
             <li key={link.href}>

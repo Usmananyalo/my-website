@@ -1,5 +1,8 @@
 import { research, type InfoItem } from "@/data/research";
 import { deejasCertificate } from "@/data/projects";
+import { deansListAchievement } from "@/data/education";
+
+export const awards: InfoItem[] = [deansListAchievement];
 
 // Add one entry to a list below to add one item to the Achievements page.
 
@@ -119,6 +122,10 @@ export const activities: InfoItem[] = [
     ],
   },
   {
+    title: "Kedah Maker Fair (KMF) 2026",
+    detail: "Certificate of Appreciation.",
+  },
+  {
     label: "Universiti Utara Malaysia",
     title: "I-Future UUM 2025: International Young Future Leaders Summit",
     date: "19 June 2025",
@@ -131,6 +138,7 @@ export const activities: InfoItem[] = [
 ];
 
 export const achievementGroups = [
+  { id: "awards", title: "Awards", items: awards },
   { id: "research", title: "Research", items: researchPresentations },
   { id: "client-recognition", title: "Client recognition", items: clientRecognition },
   { id: "certifications", title: "Certifications", items: certifications },

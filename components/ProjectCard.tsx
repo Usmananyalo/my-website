@@ -40,11 +40,11 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         <h3 className={`font-semibold ${large ? "text-2xl md:text-3xl" : "text-xl"}`}>
           {project.name}
         </h3>
-        <p className="max-w-2xl leading-relaxed text-muted">{project.description}</p>
+        <p className="max-w-2xl leading-relaxed text-foreground">{project.description}</p>
 
         {project.recognition && (
           <div className="flex flex-col gap-2">
-            <p className="max-w-2xl leading-relaxed text-muted">{project.recognition.text}</p>
+            <p className="max-w-2xl leading-relaxed text-foreground">{project.recognition.text}</p>
             <ItemLink
               label={clientCertificateLabel}
               href={project.recognition.certificate}

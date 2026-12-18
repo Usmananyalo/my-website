@@ -36,10 +36,10 @@ export default async function InfoCard({ item }: { item: InfoItem }) {
         </h3>
         {item.date && <p className="mt-2 text-sm text-muted">{item.date}</p>}
         {item.detail && (
-          <p className="mt-3 leading-relaxed text-muted">{item.detail}</p>
+          <p className="mt-3 leading-relaxed text-foreground">{item.detail}</p>
         )}
         {item.description && (
-          <p className="mt-3 leading-relaxed text-muted">{item.description}</p>
+          <p className="mt-3 leading-relaxed text-foreground">{item.description}</p>
         )}
         {item.link && (
           <ItemLink

@@ -30,12 +30,6 @@ export const research: InfoItem = {
   link: { label: "View certificate", href: "/certificates/isbce-2026.jpg" },
 };
 
-export const education: InfoItem = {
-  label: "Education",
-  title: "Bachelor of Computer Science",
-  detail: "Albukhary International University. Expected December 2027.",
-};
-
 export const researchPage = {
   title: "Research",
   paperTitle: "Paper",

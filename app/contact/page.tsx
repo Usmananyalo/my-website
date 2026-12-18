@@ -20,14 +20,14 @@ export default function ContactPage() {
   return (
     <>
       <PageTitle>Contact</PageTitle>
-      <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+      <p className="mt-4 max-w-xl text-lg leading-relaxed text-foreground">
         {contact.intro}
       </p>
-      <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted">
+      <p className="mt-3 max-w-xl text-lg leading-relaxed text-foreground">
         {contact.note}
       </p>
 
-      <dl className="mt-12 max-w-2xl border-b border-border">
+      <dl className="mt-8 max-w-2xl border-b border-border">
         {links.map((link) => (
           <div
             key={link.label}
