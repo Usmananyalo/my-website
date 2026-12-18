@@ -44,7 +44,16 @@ export const certifications: InfoItem[] = [
   {
     label: "Google / Coursera",
     title: "Google IT Support Professional Certificate",
-    date: "August 2026",
+    date: "19 August 2026",
+    detail: "Professional Certificate, 6 courses.",
+    image: {
+      src: "/certificates/google-it-support.jpg",
+      alt: "Google IT Support Professional Certificate from Coursera, issued to Usman Anyalo Usman",
+    },
+    link: {
+      label: "Verify credential",
+      href: "https://coursera.org/verify/professional-cert/P9HUCK4AYZHY",
+    },
   },
 ];
 
