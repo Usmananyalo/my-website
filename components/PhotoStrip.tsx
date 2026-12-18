@@ -3,18 +3,23 @@ import { getImageSize } from "@/lib/images";
 
 type Photo = { src: string; alt: string };
 
-/** Photos are at most 192px tall (max-h-48). */
-const maxHeight = 192;
+/** Photos are at most 192px tall (max-h-48), or 128px (max-h-32) when small. */
+const fullHeight = 192;
+const smallHeight = 128;
 
 /** Small photos at their natural shape (never enlarged). Click opens the full picture. */
 export default async function PhotoStrip({
   photos,
   className = "mb-6",
+  small = false,
 }: {
   photos: Photo[];
   /** Spacing around the strip. */
   className?: string;
+  /** Smaller preview size. */
+  small?: boolean;
 }) {
+  const maxHeight = small ? smallHeight : fullHeight;
   const withSizes = await Promise.all(
     photos.map(async (photo) => ({ ...photo, size: await getImageSize(photo.src) })),
   );
@@ -41,7 +46,7 @@ export default async function PhotoStrip({
               sizes={`${Math.round(
                 Math.min(photo.size!.width, (maxHeight * photo.size!.width) / photo.size!.height),
               )}px`}
-              className="h-auto max-h-48 w-auto max-w-full rounded border border-border"
+              className={`h-auto ${small ? "max-h-32" : "max-h-48"} w-auto max-w-full rounded border border-border`}
             />
             <span className="sr-only"> (opens full picture in a new tab)</span>
           </a>

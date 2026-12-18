@@ -5,8 +5,8 @@ export type ExperienceItem = {
   description?: string;
   /** A file in public/ or a page, e.g. { label: "View certificate", href: "/certificates/file.jpg" } */
   link?: { label: string; href: string };
-  /** A photo in public/, shown small below the description. Hidden if the file is missing. */
-  photo?: { src: string; alt: string };
+  /** A photo in public/, shown beside the text (below it on phones). Hidden if the file is missing. */
+  photo?: { src: string; alt: string; small?: boolean };
   showOnHome?: boolean;
 };
 
@@ -55,8 +55,27 @@ export const work: ExperienceItem[] = [
   },
 ];
 
-/** At most four jobs on the homepage, in the order of `work`. */
-export const homeExperience = work.filter((item) => item.showOnHome !== false).slice(0, 4);
+/** At most three jobs on the homepage, in the order of `work`. */
+export const homeExperience = work.filter((item) => item.showOnHome !== false).slice(0, 3);
+
+/** Finds a role; fails the build if it is missing. */
+export function findRole(list: ExperienceItem[], role: string, organization: string) {
+  const found = list.find((item) => item.role === role && item.organization === organization);
+  if (!found) throw new Error(`Role not found in data/experience.ts: ${role}, ${organization}`);
+  return found;
+}
+
+/** "May 2026 – Dec 2026" becomes "May – Dec 2026" when both ends share a year. */
+export function shortDates(dates = "") {
+  const match = dates.match(/^(\w+) (\d{4}) – (\w+) (\d{4})$/);
+  if (match && match[2] === match[4]) return `${match[1]} – ${match[3]} ${match[4]}`;
+  return dates;
+}
+
+/** Organisation without notes such as "(remote)". */
+export function shortOrganization(item: ExperienceItem) {
+  return item.organization.replace(/ \([^)]*\)$/, "");
+}
 
 export const leadership: ExperienceItem[] = [
   {
@@ -87,11 +106,20 @@ export const leadership: ExperienceItem[] = [
       label: "View certificate",
       href: "/certificates/cybersecurity-week-committee-2026.jpg",
     },
+    photo: {
+      src: "/certificates/cybersecurity-week-committee-2026.jpg",
+      alt: "Usman's Cybersecurity Week 2026 committee certificate of appreciation",
+      small: true,
+    },
   },
   {
     role: "Committee Member",
     organization: "Kedah Maker Fair (KMF) 2026, AIU",
     description:
       "Received a Certificate of Appreciation for helping to organise and run the event.",
+    photo: {
+      src: "/certificates/kedah-maker-fair-2026.jpg",
+      alt: "Usman receiving his Kedah Maker Fair 2026 certificate at AIU",
+    },
   },
 ];
