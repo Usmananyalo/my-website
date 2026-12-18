@@ -1,4 +1,5 @@
 import ItemLink from "@/components/ItemLink";
+import PhotoStrip from "@/components/PhotoStrip";
 import type { ExperienceItem } from "@/data/experience";
 
 type ExperienceListProps = {
@@ -32,6 +33,9 @@ export default function ExperienceList({
                 context={`${item.role}, ${item.organization}`}
                 className="mt-3 inline-block"
               />
+            )}
+            {showDescriptions && item.photo && (
+              <PhotoStrip photos={[item.photo]} className="mt-4" />
             )}
           </div>
           {item.dates && (

@@ -55,13 +55,21 @@ function role(name: string, organizationInData: string, organization = organizat
   return { role: found.role, organization };
 }
 
+/** Photo beside the Leadership list: the EXCO certificate, from data/experience.ts. */
+export const leadershipPhoto = allLeadership.find((item) => item.photo)?.photo;
+
 export const leadership = {
   id: "leadership",
   title: "Leadership",
   items: [
     role("Vice President of Membership", "AIU Toastmasters"),
-    role("Committee Member", "Cybersecurity Week 2026, AIU", "Cybersecurity Week 2026"),
+    role(
+      "EXCO Member, Community Outreach and Collaboration",
+      "School of Computing and Informatics Committee, AIU",
+    ),
     role("Developer and Exco of ICT", "AIU Al-Qist Developer Team"),
+    role("Committee Member", "Cybersecurity Week 2026, AIU", "Cybersecurity Week 2026"),
+    role("Committee Member", "Kedah Maker Fair (KMF) 2026, AIU", "Kedah Maker Fair (KMF) 2026"),
   ],
   link: { label: "See experience", href: "/experience" },
 };

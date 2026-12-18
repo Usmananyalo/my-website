@@ -23,6 +23,21 @@ export const clientRecognition: InfoItem[] = [
   },
 ];
 
+export const universityRecognition: InfoItem[] = [
+  {
+    label: "School of Computing and Informatics",
+    title: "Certificates of Appreciation",
+    date: "December 2026",
+    detail: "For service as an EXCO member and on the Kedah Maker Fair committee.",
+    photos: [
+      {
+        src: "/certificates/sci-certificates-2026.jpg",
+        alt: "Usman holding two AIU certificates of appreciation",
+      },
+    ],
+  },
+];
+
 export const certifications: InfoItem[] = [
   {
     label: "Python Institute",
@@ -33,6 +48,12 @@ export const certifications: InfoItem[] = [
       src: "/certificates/pcep.jpg",
       alt: "PCEP – Certified Entry-Level Python Programmer certificate from Python Institute, issued to Usman Anyalo Usman",
     },
+    photos: [
+      {
+        src: "/certificates/pcep-presentation.jpg",
+        alt: "Usman receiving his PCEP certificate at AIU",
+      },
+    ],
     link: {
       label: "Verify credential",
       href: "https://verify.openedg.org/?id=C0du.Cw1u.EHVA",
@@ -122,10 +143,6 @@ export const activities: InfoItem[] = [
     ],
   },
   {
-    title: "Kedah Maker Fair (KMF) 2026",
-    detail: "Certificate of Appreciation.",
-  },
-  {
     label: "Universiti Utara Malaysia",
     title: "I-Future UUM 2025: International Young Future Leaders Summit",
     date: "19 June 2025",
@@ -141,6 +158,7 @@ export const achievementGroups = [
   { id: "awards", title: "Awards", items: awards },
   { id: "research", title: "Research", items: researchPresentations },
   { id: "client-recognition", title: "Client recognition", items: clientRecognition },
+  { id: "university-recognition", title: "University recognition", items: universityRecognition },
   { id: "certifications", title: "Certifications", items: certifications },
   { id: "activities", title: "Activities and events", items: activities },
 ];

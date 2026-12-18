@@ -5,6 +5,8 @@ export type ExperienceItem = {
   description?: string;
   /** A file in public/ or a page, e.g. { label: "View certificate", href: "/certificates/file.jpg" } */
   link?: { label: string; href: string };
+  /** A photo in public/, shown small below the description. Hidden if the file is missing. */
+  photo?: { src: string; alt: string };
   showOnHome?: boolean;
 };
 
@@ -69,9 +71,13 @@ export const leadership: ExperienceItem[] = [
     description: "Helps build and maintain the club website.",
   },
   {
-    role: "Community Outreach and Collaboration Committee Member",
-    organization: "School of Computing and Informatics, AIU",
+    role: "EXCO Member, Community Outreach and Collaboration",
+    organization: "School of Computing and Informatics Committee, AIU",
     dates: "Dec 2025 – Dec 2026",
+    photo: {
+      src: "/certificates/sci-exco-award-2026.jpg",
+      alt: "Usman receiving his EXCO certificate at AIU",
+    },
   },
   {
     role: "Committee Member",
@@ -81,5 +87,11 @@ export const leadership: ExperienceItem[] = [
       label: "View certificate",
       href: "/certificates/cybersecurity-week-committee-2026.jpg",
     },
+  },
+  {
+    role: "Committee Member",
+    organization: "Kedah Maker Fair (KMF) 2026, AIU",
+    description:
+      "Received a Certificate of Appreciation for helping to organise and run the event.",
   },
 ];

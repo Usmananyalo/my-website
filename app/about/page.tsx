@@ -12,6 +12,7 @@ import {
   goingTo,
   intro,
   leadership,
+  leadershipPhoto,
   starting,
   type AboutRow,
 } from "@/data/about";
@@ -41,9 +42,34 @@ function TextRow({ row }: { row: AboutRow }) {
   );
 }
 
+/** Content with a photo beside it on wide screens, below it on smaller ones. Photo hidden if missing. */
+async function WithPhoto({
+  photo,
+  children,
+}: {
+  photo?: { src: string; alt: string } | null;
+  children: React.ReactNode;
+}) {
+  const size = photo ? await getImageSize(photo.src) : null;
+  return (
+    <div className={`grid gap-6 ${size ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:gap-10" : ""}`}>
+      <div className="min-w-0">{children}</div>
+      {photo && size && (
+        <Image
+          src={photo.src}
+          alt={photo.alt}
+          width={size.width}
+          height={size.height}
+          sizes="(min-width: 1024px) 288px, (min-width: 480px) 480px, 100vw"
+          className="h-auto w-full max-w-[480px] rounded-md border border-border"
+        />
+      )}
+    </div>
+  );
+}
+
 export default async function AboutPage() {
   const photoSrc = findImage(profilePhoto.image);
-  const exploringSize = exploringPhoto ? await getImageSize(exploringPhoto.src) : null;
 
   return (
     <>
@@ -69,39 +95,27 @@ export default async function AboutPage() {
       </Row>
 
       <Row id={`${exploring.id}-heading`} title={exploring.title}>
-        <div
-          className={`grid gap-6 ${exploringSize ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,18rem)] lg:gap-10" : ""}`}
-        >
-          <div className="min-w-0">
-            <p className={bodyText}>{exploring.text}</p>
-            <RowLink row={exploring} />
-          </div>
-          {exploringPhoto && exploringSize && (
-            <Image
-              src={exploringPhoto.src}
-              alt={exploringPhoto.alt}
-              width={exploringSize.width}
-              height={exploringSize.height}
-              sizes="(min-width: 1024px) 288px, (min-width: 480px) 480px, 100vw"
-              className="h-auto w-full max-w-[480px] rounded-md border border-border"
-            />
-          )}
-        </div>
+        <WithPhoto photo={exploringPhoto}>
+          <p className={bodyText}>{exploring.text}</p>
+          <RowLink row={exploring} />
+        </WithPhoto>
       </Row>
 
       <TextRow row={starting} />
 
       <Row id={`${leadership.id}-heading`} title={leadership.title}>
-        <ul className="space-y-3 text-[17px] leading-relaxed md:text-lg">
-          {leadership.items.map((item) => (
-            <li key={`${item.role}-${item.organization}`} className="max-w-[32em] text-foreground">
-              <span className="font-medium">{item.role}</span>, {item.organization}
-            </li>
-          ))}
-        </ul>
-        <TextLink href={leadership.link.href} className="mt-5">
-          {leadership.link.label}
-        </TextLink>
+        <WithPhoto photo={leadershipPhoto}>
+          <ul className="space-y-3 text-[17px] leading-relaxed md:text-lg">
+            {leadership.items.map((item) => (
+              <li key={`${item.role}-${item.organization}`} className="max-w-[32em] text-foreground">
+                <span className="font-medium">{item.role}</span>, {item.organization}
+              </li>
+            ))}
+          </ul>
+          <TextLink href={leadership.link.href} className="mt-5">
+            {leadership.link.label}
+          </TextLink>
+        </WithPhoto>
       </Row>
 
       <Row id={`${education.id}-heading`} title={education.title}>
