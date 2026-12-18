@@ -42,7 +42,8 @@ export const work: ExperienceItem[] = [
   },
 ];
 
-export const homeExperience = work.filter((item) => item.showOnHome !== false);
+/** At most four jobs on the homepage. */
+export const homeExperience = work.filter((item) => item.showOnHome !== false).slice(0, 4);
 
 export const leadership: ExperienceItem[] = [
   {

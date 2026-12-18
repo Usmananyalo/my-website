@@ -9,6 +9,13 @@ export const bodyText =
 /** Gap between sections: 56px on phones, 96px on desktop. */
 export const sectionSpacing = "mt-14 md:mt-24";
 
+/** Row layout: thin top border, narrow title column on the left. */
+export const rowGrid =
+  "grid gap-6 border-t border-border pt-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16";
+
+/** Section title, the same size on every editorial section. */
+export const rowTitle = "text-xl font-semibold tracking-tight md:text-lg";
+
 const linkClass =
   "inline-block rounded font-medium text-accent underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
@@ -42,9 +49,9 @@ export function Row({
   return (
     <section
       aria-labelledby={id}
-      className={`${sectionSpacing} grid gap-6 border-t border-border pt-8 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16`}
+      className={`${sectionSpacing} ${rowGrid}`}
     >
-      <h2 id={id} className="text-xl font-semibold tracking-tight md:text-lg">
+      <h2 id={id} className={rowTitle}>
         {title}
       </h2>
       <div className="min-w-0">{children}</div>
