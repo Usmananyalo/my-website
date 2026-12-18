@@ -44,11 +44,11 @@ export const certifications: InfoItem[] = [
     title: "PCEP – Certified Entry-Level Python Programmer",
     date: "5 October 2026",
     detail: "Exam score 97%.",
-    image: {
-      src: "/certificates/pcep.jpg",
-      alt: "PCEP – Certified Entry-Level Python Programmer certificate from Python Institute, issued to Usman Anyalo Usman",
-    },
-    photos: [
+    pictures: [
+      {
+        src: "/certificates/pcep.jpg",
+        alt: "PCEP certificate for Usman Anyalo Usman",
+      },
       {
         src: "/certificates/pcep-presentation.jpg",
         alt: "Usman receiving his PCEP certificate at AIU",

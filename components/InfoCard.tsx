@@ -1,6 +1,7 @@
 import Image from "next/image";
 import ItemLink from "@/components/ItemLink";
 import PhotoStrip from "@/components/PhotoStrip";
+import PicturePair from "@/components/PicturePair";
 import type { InfoItem } from "@/data/research";
 import { getImageSize, publicFile } from "@/lib/images";
 
@@ -27,6 +28,7 @@ export default async function InfoCard({ item }: { item: InfoItem }) {
             />
           </div>
         )}
+        {item.pictures && <PicturePair pictures={item.pictures} />}
         {item.photos && <PhotoStrip photos={item.photos} />}
         {item.label && <p className="text-sm text-muted">{item.label}</p>}
         <h3

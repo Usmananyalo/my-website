@@ -11,6 +11,8 @@ export type InfoItem = {
   image?: { src: string; alt: string };
   /** Event photos in public/, shown small; a click opens the full picture. Missing files are skipped. */
   photos?: { src: string; alt: string }[];
+  /** Pictures in public/ shown side by side at the same height (stacked on phones), never cropped. Missing files are skipped. */
+  pictures?: { src: string; alt: string }[];
   /** One photo shown beside the text (below it on phones), never enlarged. The card spans the full row. */
   feature?: { src: string; alt: string };
 };
