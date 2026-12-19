@@ -32,8 +32,8 @@ async function PhotoPreview({ photo }: { photo: NonNullable<ExperienceItem["phot
 
 /**
  * Rows with a thin line above each: role, then "Organisation, dates" in grey.
- * A row with a photo has the text on the left and the photo on the right;
- * on phones the photo is below the text.
+ * A row with a photo has the text on the left and the photo on the right
+ * when the list is at least 32rem wide; otherwise the photo is below the text.
  */
 export default function ExperienceList({
   items,
@@ -43,11 +43,11 @@ export default function ExperienceList({
   showDescriptions?: boolean;
 }) {
   return (
-    <ul>
+    <ul className="@container">
       {items.map((item) => (
         <li
           key={`${item.role}-${item.organization}`}
-          className={`grid gap-4 py-5 ${rowLine} ${item.photo ? "md:grid-cols-[minmax(0,1fr)_15rem] md:items-start md:gap-8" : ""}`}
+          className={`grid gap-4 py-5 ${rowLine} ${item.photo ? "@lg:grid-cols-[minmax(0,1fr)_15rem] @lg:items-start @lg:gap-8" : ""}`}
         >
           <div className="flex min-w-0 flex-col gap-[3px]">
             <h3 className="text-title-sm font-semibold">{item.role}</h3>

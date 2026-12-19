@@ -41,8 +41,8 @@ export default function AboutPage() {
   return (
     <>
       <Section className="pt-[clamp(36px,4.5vw,64px)] pb-[clamp(16px,2vw,28px)]">
-        <div className="flex flex-wrap items-center gap-x-wide gap-y-10">
-          <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-[22px]">
+        <div className="grid items-center gap-x-wide gap-y-10 split:grid-cols-[minmax(0,5fr)_minmax(0,3fr)]">
+          <div className="flex min-w-0 flex-col gap-[22px]">
             <h1 className="text-display font-semibold">
               {intro.heading[0]}
               <br />
@@ -59,20 +59,20 @@ export default function AboutPage() {
             </div>
           </div>
           {portraitSrc && (
-            <div className="min-w-[min(100%,300px)] flex-[0_1_420px]">
+            <div className="w-full max-w-[420px]">
               <FramedPhoto
                 src={portraitSrc}
                 alt={photos.portrait.alt}
                 ratio="aspect-[4/5]"
-                sizes="(min-width: 480px) 420px, 92vw"
+                sizes="(min-width: 1240px) 420px, (min-width: 700px) 34vw, (min-width: 480px) 420px, 92vw"
                 preload
               />
             </div>
           )}
         </div>
-        <ul className={`mt-[clamp(36px,4vw,60px)] flex flex-wrap gap-x-[clamp(24px,4vw,56px)] ${rowLine}`}>
+        <ul className={`mt-[clamp(36px,4vw,60px)] grid gap-x-[clamp(24px,4vw,56px)] split:grid-cols-3 ${rowLine}`}>
           {highlights.map((item) => (
-            <li key={item.title} className="flex min-w-0 flex-[1_1_260px] flex-col gap-0.5 py-5">
+            <li key={item.title} className="flex min-w-0 flex-col gap-0.5 py-5">
               <p className="text-title-xs font-semibold">{item.title}</p>
               <p className={metaText}>{item.text}</p>
             </li>
@@ -83,9 +83,9 @@ export default function AboutPage() {
       <Section tone="soft" labelledBy="work-on-heading">
         <div className="flex flex-col gap-9">
           <SectionHeading id="work-on-heading">{workOn.title}</SectionHeading>
-          <div className="flex flex-wrap gap-x-mid">
+          <div className="grid gap-x-mid split:grid-cols-2">
             {workOn.items.map((item) => (
-              <div key={item.title} className={`flex min-w-0 flex-[1_1_480px] flex-col gap-2 pt-[26px] pb-[30px] ${rowLine}`}>
+              <div key={item.title} className={`flex min-w-0 flex-col gap-2 pt-[26px] pb-[30px] ${rowLine}`}>
                 <h3 className="text-title-md font-semibold">{item.title}</h3>
                 <p className={`max-w-[520px] ${bodyText} text-muted`}>{item.text}</p>
               </div>
@@ -107,18 +107,18 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="soft" id="research" labelledBy="research-heading">
-        <div className="flex flex-wrap items-center gap-x-wide gap-y-9">
+        <div className="grid items-center gap-x-wide gap-y-9 split:grid-cols-[minmax(0,3fr)_minmax(0,4fr)]">
           {aboutResearch.photo && (
-            <div className="min-w-[min(100%,300px)] flex-[0_1_480px]">
+            <div className="min-w-0">
               <FramedPhoto
                 src={aboutResearch.photo.src}
                 alt={aboutResearch.photo.alt}
-                sizes="(min-width: 640px) 480px, 92vw"
+                sizes="(min-width: 1240px) 480px, (min-width: 700px) 40vw, 92vw"
                 imageClassName="saturate-[.85] contrast-[1.04]"
               />
             </div>
           )}
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
+          <div className="flex min-w-0 flex-col gap-4">
             <SectionHeading id="research-heading">{aboutResearch.title}</SectionHeading>
             {aboutResearch.paragraphs.map((text) => (
               <p key={text} className={bodyText}>
@@ -166,8 +166,8 @@ export default function AboutPage() {
       </Section>
 
       <Section tone="soft" id="leadership" labelledBy="leadership-heading">
-        <div className="flex flex-wrap items-center gap-x-wide gap-y-9">
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-6">
+        <div className="grid items-center gap-x-wide gap-y-9 split:grid-cols-2">
+          <div className="flex min-w-0 flex-col gap-6">
             <SectionHeading id="leadership-heading">{aboutLeadership.title}</SectionHeading>
             <div>
               {aboutLeadership.rows.map((row) => (
@@ -176,11 +176,11 @@ export default function AboutPage() {
             </div>
           </div>
           {aboutLeadership.photo && (
-            <figure className="min-w-[min(100%,300px)] flex-[0_1_560px]">
+            <figure className="min-w-0">
               <FramedPhoto
                 src={aboutLeadership.photo.src}
                 alt={aboutLeadership.photo.alt}
-                sizes="(min-width: 680px) 560px, 92vw"
+                sizes="(min-width: 1240px) 560px, (min-width: 700px) 46vw, 92vw"
                 imageClassName="saturate-[.72]"
               />
               <figcaption className="mt-3 text-caption text-muted">{aboutLeadership.caption}</figcaption>

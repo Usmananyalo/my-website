@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import ItemLink from "@/components/ItemLink";
-import { PageHeader, Section, SectionHeading, bodyText, metaText, rowLine } from "@/components/Editorial";
+import { PageHeader, Section, SectionHeading, Split, bodyText, metaText, rowLine } from "@/components/Editorial";
 import { getImageSize, publicFile } from "@/lib/images";
 import { pageDescriptions } from "@/data/site";
 import { ventureGroups, ventures, venturesPage, type Venture } from "@/data/ventures";
@@ -17,7 +17,7 @@ async function VentureEntry({ venture, label }: { venture: Venture; label: strin
   const meta = [label, venture.role, venture.dates].filter(Boolean).join(" · ");
 
   return (
-    <li className={`grid gap-3 py-6 ${rowLine} md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-wide`}>
+    <li className={`grid gap-3 py-6 ${rowLine} split:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] split:gap-wide`}>
       <div className="flex min-w-0 flex-col gap-1">
         <p className={metaText}>{meta}</p>
         <h3 className="text-title-md font-semibold">{venture.name}</h3>
@@ -72,11 +72,8 @@ export default function VenturesPage() {
       ))}
 
       <Section tone="accent" id="exploring" labelledBy="exploring-heading">
-        <div className="flex flex-wrap gap-x-wide gap-y-7">
-          <div className="min-w-0 flex-[2_1_320px]">
-            <SectionHeading id="exploring-heading">{venturesPage.exploring.title}</SectionHeading>
-          </div>
-          <div className="min-w-0 flex-[3_1_460px]">
+        <Split aside={<SectionHeading id="exploring-heading">{venturesPage.exploring.title}</SectionHeading>}>
+          <div>
             <ul className="border-t border-on-accent-line">
               {venturesPage.exploring.areas.map((area) => (
                 <li key={area} className="border-b border-on-accent-line py-4 text-title-sm">
@@ -86,7 +83,7 @@ export default function VenturesPage() {
             </ul>
             <p className="mt-5 text-body text-on-accent-muted">{venturesPage.exploring.note}</p>
           </div>
-        </div>
+        </Split>
       </Section>
     </>
   );

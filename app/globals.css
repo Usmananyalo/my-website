@@ -25,13 +25,15 @@
   --spacing-gutter: clamp(20px, 4vw, 40px);
   /* Top and bottom padding of a section. */
   --spacing-section: clamp(56px, 7vw, 96px);
+  /* Width from which two-column layouts sit side by side (the `split:` prefix). */
+  --breakpoint-split: 700px;
   /* Gaps between columns. */
   --spacing-wide: clamp(40px, 6vw, 88px);
   --spacing-mid: clamp(32px, 5vw, 72px);
   --spacing-stack: clamp(44px, 5vw, 72px);
 
-  /* Homepage heading. */
-  --text-hero: clamp(36px, 4.5vw, 62px);
+  /* Homepage heading. Scales with its column (cqi), so it never reaches the photo. */
+  --text-hero: clamp(28px, 9.6cqi, 62px);
   --text-hero--line-height: 1.07;
   --text-hero--letter-spacing: -0.038em;
   /* Heading at the top of every other page. */

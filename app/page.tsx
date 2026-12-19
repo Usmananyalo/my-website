@@ -34,10 +34,12 @@ export default async function Home() {
 
   return (
     <>
+      {/* Changed from docs/home-design.html: from 700px wide the photo sits beside the
+          text at 42% of the width; below that it is centred under the buttons. */}
       <Section tone="accent" className="overflow-hidden">
-        <div className="flex flex-wrap items-end gap-x-[clamp(24px,4vw,56px)] gap-y-2">
-          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6 self-center pt-[clamp(48px,6vw,88px)] pb-[clamp(28px,6vw,88px)]">
-            <h1 className="text-hero font-semibold">
+        <div className="grid items-end gap-x-[clamp(24px,4vw,56px)] split:grid-cols-[minmax(0,1fr)_42%]">
+          <div className="@container flex min-w-0 flex-col gap-6 self-center pt-[clamp(40px,6vw,88px)] pb-8 split:pb-[clamp(28px,6vw,88px)]">
+            <h1 className="text-hero font-semibold max-split:text-[length:clamp(28px,9.6cqi,36px)]">
               {hero.heading[0]}
               <br />
               {hero.heading[1]}
@@ -53,13 +55,13 @@ export default async function Home() {
             </div>
           </div>
           {cutoutSrc && cutoutSize && (
-            <div className="min-w-[min(100%,300px)] flex-[0_1_560px] pt-8">
+            <div className="mx-auto w-full max-w-[300px] split:max-w-none split:pt-8">
               <Image
                 src={cutoutSrc}
                 alt={photos.cutout.alt}
                 width={cutoutSize.width}
                 height={cutoutSize.height}
-                sizes="(min-width: 640px) 560px, 92vw"
+                sizes="(min-width: 1440px) 504px, (min-width: 700px) 42vw, 300px"
                 className="block h-auto w-full"
                 preload
               />
@@ -104,8 +106,8 @@ export default async function Home() {
       </Section>
 
       <Section id="research" labelledBy="research-heading">
-        <div className="flex flex-wrap-reverse items-center gap-x-wide gap-y-9">
-          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
+        <div className="grid items-center gap-x-wide gap-y-9 split:grid-cols-[minmax(0,4fr)_minmax(0,3fr)]">
+          <div className="flex min-w-0 flex-col gap-4">
             <SectionHeading id="research-heading">{homeResearch.title}</SectionHeading>
             <h3 className="text-title-md font-semibold">{homeResearch.paper}</h3>
             <p className={`${bodyText} text-muted`}>{homeResearch.text}</p>
@@ -113,11 +115,11 @@ export default async function Home() {
               <TextLink href={homeResearch.link.href}>{homeResearch.link.label}</TextLink>
             </div>
           </div>
-          <div className="min-w-[min(100%,300px)] flex-[0_1_480px]">
+          <div className="order-first split:order-none">
             <FramedPhoto
               src={homeResearch.photo.src}
               alt={homeResearch.photo.alt}
-              sizes="(min-width: 640px) 480px, 92vw"
+              sizes="(min-width: 1240px) 480px, (min-width: 700px) 40vw, 92vw"
               imageClassName="saturate-[.85] contrast-[1.04]"
             />
           </div>
@@ -127,9 +129,9 @@ export default async function Home() {
       <Section tone="soft" labelledBy="skills-heading">
         <div className="flex flex-col gap-8">
           <SectionHeading id="skills-heading">{skillsTitle}</SectionHeading>
-          <div className="flex flex-wrap gap-x-8">
+          <div className="grid gap-x-8 split:grid-cols-2 lg:grid-cols-4">
             {skillGroups.map((group) => (
-              <div key={group.name} className={`flex min-w-0 flex-[1_1_210px] flex-col gap-1.5 py-5 ${rowLine}`}>
+              <div key={group.name} className={`flex min-w-0 flex-col gap-1.5 py-5 ${rowLine}`}>
                 <h3 className="text-title-sm font-semibold">{group.name}</h3>
                 <p className="text-base leading-[1.6] text-muted">{group.items.join(", ")}</p>
               </div>

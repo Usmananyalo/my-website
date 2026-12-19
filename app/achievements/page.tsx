@@ -18,9 +18,9 @@ export default function AchievementsPage() {
       {groups.map((group, i) => (
         <Section key={group.id} tone={i % 2 === 0 ? "soft" : "white"} labelledBy={`${group.id}-heading`}>
           <SectionHeading id={`${group.id}-heading`}>{group.title}</SectionHeading>
-          <ul className="mt-8 grid gap-x-mid gap-y-10 md:grid-cols-2">
+          <ul className="mt-8 grid gap-x-mid gap-y-10 split:grid-cols-2">
             {group.items.map((item) => (
-              <InfoCard key={item.title} item={item} />
+              <InfoCard key={item.title} item={item} wide={group.items.length === 1} />
             ))}
           </ul>
         </Section>

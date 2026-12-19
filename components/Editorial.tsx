@@ -65,8 +65,8 @@ export function SectionHeading({
 }
 
 /**
- * Two columns that wrap: a narrow one on the left (usually the heading) and a
- * wider one on the right. One column on small screens.
+ * Two columns: a narrow one on the left (usually the heading) and a wider one
+ * on the right. One column below the `split` width (700px).
  */
 export function Split({
   aside,
@@ -79,9 +79,9 @@ export function Split({
   className?: string;
 }) {
   return (
-    <div className={`flex flex-wrap gap-x-wide ${className}`}>
-      <div className="flex min-w-0 flex-[2_1_320px] flex-col gap-2">{aside}</div>
-      <div className="min-w-0 flex-[3_1_460px]">{children}</div>
+    <div className={`grid gap-x-wide split:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] ${className}`}>
+      <div className="flex min-w-0 flex-col gap-2">{aside}</div>
+      <div className="min-w-0">{children}</div>
     </div>
   );
 }
