@@ -1,42 +1,32 @@
 import type { Metadata } from "next";
-import { pageDescriptions } from "@/data/site";
-import PageTitle from "@/components/PageTitle";
 import ExperienceList from "@/components/ExperienceList";
-import { leadership, work } from "@/data/experience";
+import { PageHeader, Section, SectionHeading, Split } from "@/components/Editorial";
 import { educationItems } from "@/data/education";
+import { leadership, work } from "@/data/experience";
+import { pageDescriptions } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "Experience",
   description: pageDescriptions.experience,
 };
 
-const headingClass = "text-3xl font-semibold tracking-tight md:text-4xl";
+const sections = [
+  { id: "work", title: "Work", items: work, descriptions: true },
+  { id: "leadership", title: "Leadership", items: leadership, descriptions: true },
+  { id: "education", title: "Education", items: educationItems, descriptions: false },
+];
 
 export default function ExperiencePage() {
   return (
     <>
-      <PageTitle>Experience</PageTitle>
-
-      <section aria-labelledby="work-heading" className="mt-8 md:mt-10">
-        <h2 id="work-heading" className={headingClass}>
-          Work
-        </h2>
-        <ExperienceList items={work} showDescriptions />
-      </section>
-
-      <section aria-labelledby="leadership-heading" className="mt-10 md:mt-14">
-        <h2 id="leadership-heading" className={headingClass}>
-          Leadership
-        </h2>
-        <ExperienceList items={leadership} showDescriptions />
-      </section>
-
-      <section aria-labelledby="education-heading" className="mt-10 md:mt-14">
-        <h2 id="education-heading" className={headingClass}>
-          Education
-        </h2>
-        <ExperienceList items={educationItems} />
-      </section>
+      <PageHeader title="Experience" />
+      {sections.map((section, i) => (
+        <Section key={section.id} tone={i % 2 === 0 ? "soft" : "white"} labelledBy={`${section.id}-heading`}>
+          <Split aside={<SectionHeading id={`${section.id}-heading`}>{section.title}</SectionHeading>}>
+            <ExperienceList items={section.items} showDescriptions={section.descriptions} />
+          </Split>
+        </Section>
+      ))}
     </>
   );
 }

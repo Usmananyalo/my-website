@@ -7,6 +7,8 @@ export type InfoItem = {
   /** Longer text shown below the detail. */
   description?: string;
   link?: { label: string; href: string };
+  /** A second action, such as an online credential verification link. */
+  secondaryLink?: { label: string; href: string };
   /** Certificate picture in public/, e.g. "/certificates/pcep.jpg". Hidden if the file is missing. */
   image?: { src: string; alt: string };
   /** Event photos in public/, shown small; a click opens the full picture. Missing files are skipped. */
@@ -21,8 +23,9 @@ export const research: InfoItem = {
   label: "Research",
   title:
     "Feature Selection and Explainable Machine Learning for Phishing Website Detection: A Comparative Study of Classification Models",
+  date: "13–15 October 2026",
   detail:
-    "Paper presented at the International Social Business Conference and Exhibition (ISBCE 2026), Albukhary International University, 13–15 October 2026. Co-author: Leelavathi Rajamanickam.",
+    "Paper presented at the International Social Business Conference and Exhibition (ISBCE 2026), Albukhary International University. Co-author: Leelavathi Rajamanickam.",
   description:
     "The study compares classification models for detecting phishing websites, using feature selection and explainable machine learning.",
   feature: {

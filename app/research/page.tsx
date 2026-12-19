@@ -1,10 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import ItemLink from "@/components/ItemLink";
-import PageTitle from "@/components/PageTitle";
-import { Row, bodyText } from "@/components/Editorial";
-import { getImageSize } from "@/lib/images";
-import { projects } from "@/data/projects";
+import { FramedPhoto, PageHeader, Section, SectionHeading, bodyText, metaText, rowLine } from "@/components/Editorial";
+import { getProject } from "@/data/projects";
 import { research, researchPage } from "@/data/research";
 import { pageDescriptions } from "@/data/site";
 
@@ -13,70 +10,68 @@ export const metadata: Metadata = {
   description: pageDescriptions.research,
 };
 
-export default async function ResearchPage() {
-  const photoSize = research.feature ? await getImageSize(research.feature.src) : null;
-  const project = projects.find((item) => item.name === researchPage.project.projectName);
+export default function ResearchPage() {
+  const project = getProject(researchPage.project.projectName);
 
   return (
     <>
-      <PageTitle>{researchPage.title}</PageTitle>
+      <PageHeader title={researchPage.title} />
 
-      <Row id="paper-heading" title={researchPage.paperTitle}>
-        <h3 className="max-w-[32em] text-xl leading-snug font-semibold text-balance">
-          {research.title}
-        </h3>
-        {research.detail && <p className={`mt-3 ${bodyText}`}>{research.detail}</p>}
-        {research.description && (
-          <p className={`mt-3 ${bodyText}`}>{research.description}</p>
-        )}
-        {research.feature && photoSize && (
-          <Image
-            src={research.feature.src}
-            alt={research.feature.alt}
-            width={photoSize.width}
-            height={photoSize.height}
-            sizes={`(min-width: 768px) ${photoSize.width}px, 100vw`}
-            className="mt-6 h-auto w-full rounded border border-border"
-            style={{ maxWidth: photoSize.width }}
-          />
-        )}
-        {research.link && (
-          <ItemLink
-            label={research.link.label}
-            href={research.link.href}
-            context={research.title}
-            className="mt-6 inline-block"
-          />
-        )}
-      </Row>
-
-      {project && (
-        <Row id="project-heading" title={researchPage.project.title}>
-          <h3 className="text-xl font-semibold">{project.name}</h3>
-          <p className="mt-1 text-sm text-muted">{project.type}</p>
-          <p className={`mt-3 ${bodyText}`}>{researchPage.project.text}</p>
-          {project.tech && project.tech.length > 0 && (
-            <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2">
-              {project.tech.map((item) => (
-                <li
-                  key={item}
-                  className="rounded border border-border px-2 py-1 text-sm text-foreground"
-                >
-                  {item}
-                </li>
-              ))}
-            </ul>
+      <Section tone="soft" id="paper" labelledBy="paper-heading">
+        <div className="flex flex-wrap items-center gap-x-wide gap-y-8">
+          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-3">
+            <SectionHeading id="paper-heading">{researchPage.paperTitle}</SectionHeading>
+            <h3 className="text-title-md font-semibold text-balance">{research.title}</h3>
+            {research.date && <p className={metaText}>{research.date}</p>}
+            {research.detail && <p className={bodyText}>{research.detail}</p>}
+            {research.description && <p className={bodyText}>{research.description}</p>}
+            {research.link && (
+              <ItemLink label={research.link.label} href={research.link.href} context={research.title} />
+            )}
+          </div>
+          {research.feature && (
+            <div className="min-w-[min(100%,280px)] flex-[0_1_480px]">
+              <FramedPhoto
+                src={research.feature.src}
+                alt={research.feature.alt}
+                sizes="(min-width: 768px) 480px, 92vw"
+              />
+            </div>
           )}
-        </Row>
-      )}
+        </div>
+      </Section>
 
-      <Row id="interests-heading" title={researchPage.interests.title}>
-        <ul className="space-y-2 text-[17px] leading-relaxed text-foreground md:text-lg">
-          {researchPage.interests.items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
-      </Row>
+      <Section id="project" labelledBy="project-heading">
+        <div className="flex flex-wrap gap-x-wide gap-y-7">
+          <div className="flex min-w-0 flex-[2_1_320px] flex-col gap-2">
+            <SectionHeading id="project-heading">{researchPage.project.title}</SectionHeading>
+          </div>
+          <div className="flex min-w-0 flex-[3_1_460px] flex-col gap-3">
+            <h3 className="text-title-md font-semibold">{project.name}</h3>
+            <p className={metaText}>{project.type}</p>
+            <p className={bodyText}>{researchPage.project.text}</p>
+            {project.tech && project.tech.length > 0 && (
+              <p className={metaText}>{project.tech.join(", ")}</p>
+            )}
+            <ItemLink label="See project details" href="/projects" context={project.name} />
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="soft" id="interests" labelledBy="interests-heading">
+        <div className="flex flex-wrap gap-x-wide">
+          <div className="flex min-w-0 flex-[2_1_320px] flex-col gap-2">
+            <SectionHeading id="interests-heading">{researchPage.interests.title}</SectionHeading>
+          </div>
+          <ul className={`min-w-0 flex-[3_1_460px] ${rowLine}`}>
+            {researchPage.interests.items.map((item) => (
+              <li key={item} className="border-b border-border py-4 text-title-sm font-medium">
+                {item}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </Section>
     </>
   );
 }

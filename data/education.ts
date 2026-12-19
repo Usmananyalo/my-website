@@ -14,6 +14,8 @@ export const deansList = {
   title: "Dean's List Award",
   institution: "Albukhary International University",
   period: "Semester 3, Academic Session 2025/2026",
+  /** Shorter form, for the homepage. */
+  shortPeriod: "Semester 3, 2025/2026",
 };
 
 /** Dean's List as an achievement. */

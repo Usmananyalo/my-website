@@ -12,8 +12,8 @@ export type Project = {
   /** File name in public/images, without extension. */
   image?: string;
   imageAlt?: string;
-  /** Phone-width screen in public/images, without extension. Shown as a phone on a navy panel instead of `image`. */
-  phoneScreen?: string;
+  /** Phone screens in public/images (file name without extension), shown side by side on a navy panel instead of `image`. */
+  phoneScreens?: { image: string; alt: string }[];
   /** Recognition from the client: a short line (shown on /projects) and the certificate picture in public/. */
   recognition?: { text: string; certificate: string };
 };
@@ -42,7 +42,10 @@ export const projects: Project[] = [
     featured: true,
     image: "ubuntueducation",
     imageAlt: "Screenshot of the UbuntuEducation platform",
-    phoneScreen: "ubuntueducation-app",
+    phoneScreens: [
+      { image: "ubuntueducation-app", alt: "UbuntuEducation home screen" },
+      { image: "ubuntueducation-words", alt: "UbuntuEducation vocabulary screen" },
+    ],
   },
   {
     name: "DeeJas Diversia",
@@ -50,10 +53,10 @@ export const projects: Project[] = [
     description:
       "A business website with online orders and a private dashboard to manage them.",
     group: "main",
-    tech: ["Next.js", "Tailwind CSS", "Supabase"],
+    tech: ["Next.js", "Tailwind CSS", "Supabase", "PostgreSQL"],
     link: "https://deejas-diversia.vercel.app/",
     image: "deejas",
-    imageAlt: "Screenshot of the DeeJas Diversia website",
+    imageAlt: "DeeJas Diversia website home page",
     recognition: {
       text: "Recognised by the client for the design, development and deployment of the website.",
       certificate: deejasCertificate,
@@ -100,6 +103,9 @@ export const projects: Project[] = [
   },
 ];
 
-export const homeProjects = projects
-  .filter((project) => project.group === "main")
-  .slice(0, 3);
+/** Finds a project by name; fails the build if it is missing. */
+export function getProject(name: string): Project {
+  const project = projects.find((item) => item.name === name);
+  if (!project) throw new Error(`Project not found in data/projects.ts: ${name}`);
+  return project;
+}

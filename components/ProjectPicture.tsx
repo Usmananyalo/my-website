@@ -1,60 +1,83 @@
 import Image from "next/image";
 import type { Project } from "@/data/projects";
-import { findImage } from "@/lib/images";
+import { findImage, getImageSize } from "@/lib/images";
+
+/** Offsets from the top of the panel, so the phones sit at different heights. */
+const phoneOffsets = ["mt-[7%]", "mt-[15%]"];
+
+/** Frame widths: [minimum window width, frame width], widest first; the last has no minimum. */
+export type FrameWidths = [number | null, string][];
+
+/** `sizes` for a picture that fills `share` of the frame's width. */
+function sizesFor(widths: FrameWidths, share: number) {
+  return widths
+    .map(([min, width]) => `${min ? `(min-width: ${min}px) ` : ""}calc(${width} * ${share})`)
+    .join(", ");
+}
 
 /** True if the project has a picture to show. */
 export function hasPicture(project: Project) {
   return Boolean(
-    (project.phoneScreen && findImage(project.phoneScreen)) || (project.image && findImage(project.image)),
+    project.phoneScreens?.some((screen) => findImage(screen.image)) ||
+      (project.image && findImage(project.image)),
   );
 }
 
 /**
- * A project's picture, always 16:10 with a thin border. A phone-width screen
- * is shown as a phone on a navy panel; otherwise the screenshot fills the frame.
+ * A project's picture in a 16:11 frame with rounded corners. Phone screens
+ * stand side by side on a navy panel; a website screenshot sits on a light panel.
+ * `widths` says how wide the frame is shown, for `sizes`.
  */
-export default function ProjectPicture({
+export default async function ProjectPicture({
   project,
-  sizes,
-  small = false,
-  priority = false,
+  widths,
 }: {
   project: Project;
-  /** `sizes` for a full-frame screenshot. */
-  sizes: string;
-  small?: boolean;
-  priority?: boolean;
+  widths: FrameWidths;
 }) {
-  const alt = project.imageAlt ?? `Screenshot of ${project.name}`;
-  const phoneSrc = project.phoneScreen ? findImage(project.phoneScreen) : null;
-  const imageSrc = project.image ? findImage(project.image) : null;
-  const frame = "relative aspect-[16/10] overflow-hidden rounded-md border border-border";
+  const frame = "flex aspect-[16/11] w-full overflow-hidden rounded-frame";
 
-  if (phoneSrc) {
+  const screens = (
+    await Promise.all(
+      (project.phoneScreens ?? []).map(async (screen) => {
+        const src = findImage(screen.image);
+        const size = src ? await getImageSize(src) : null;
+        return src && size ? { ...screen, src, size } : null;
+      }),
+    )
+  ).filter((screen) => screen !== null);
+
+  if (screens.length > 0) {
     return (
-      <div className={`${frame} flex items-center justify-center bg-accent`}>
-        <div
-          className={`relative aspect-[396/900] h-[86%] overflow-hidden bg-background shadow-lg ${
-            small ? "rounded-md border-2" : "rounded-[1.25rem] border-[5px]"
-          } border-foreground`}
-        >
+      <div className={`${frame} items-start justify-center gap-[5%] bg-accent`}>
+        {screens.map((screen, i) => (
           <Image
-            src={phoneSrc}
-            alt={alt}
-            fill
-            sizes={small ? "80px" : "(min-width: 768px) 180px, 140px"}
-            className="object-cover object-top"
-            priority={priority}
+            key={screen.src}
+            src={screen.src}
+            alt={screen.alt}
+            width={screen.size.width}
+            height={screen.size.height}
+            sizes={sizesFor(widths, 0.38)}
+            className={`h-auto w-[38%] rounded-2xl shadow-screen ${phoneOffsets[i % phoneOffsets.length]}`}
           />
-        </div>
+        ))}
       </div>
     );
   }
 
-  if (imageSrc) {
+  const imageSrc = project.image ? findImage(project.image) : null;
+  const size = imageSrc ? await getImageSize(imageSrc) : null;
+  if (imageSrc && size) {
     return (
-      <div className={`${frame} bg-background-soft`}>
-        <Image src={imageSrc} alt={alt} fill sizes={sizes} className="object-cover object-top" priority={priority} />
+      <div className={`${frame} items-center justify-center bg-panel`}>
+        <Image
+          src={imageSrc}
+          alt={project.imageAlt ?? `Screenshot of ${project.name}`}
+          width={size.width}
+          height={size.height}
+          sizes={sizesFor(widths, 0.86)}
+          className="h-auto w-[86%] rounded-lg shadow-screen-soft"
+        />
       </div>
     );
   }

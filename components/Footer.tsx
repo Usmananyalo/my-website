@@ -1,22 +1,21 @@
-import { socialLinks } from "@/data/contact";
-
-const linkClass =
-  "rounded text-muted hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+import { TextLink, metaText } from "@/components/Editorial";
+import { footerLinks } from "@/data/contact";
+import { siteName } from "@/data/site";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-border bg-background-soft">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-6 py-6 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
-        <p>© 2026 Usman Anyalo Usman</p>
-        <ul className="flex gap-6">
-          {socialLinks.map((link) => (
-            <li key={link.label}>
-              <a href={link.href} className={linkClass}>
-                {link.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+    <footer className="border-t border-border bg-background">
+      <div className="container-page">
+        <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-1 py-[18px]">
+          <p className={metaText}>© 2026 {siteName}</p>
+          <ul className="flex gap-6">
+            {footerLinks.map((link) => (
+              <li key={link.label}>
+                <TextLink href={link.href}>{link.label}</TextLink>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   );

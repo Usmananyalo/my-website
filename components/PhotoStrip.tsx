@@ -35,7 +35,7 @@ export default async function PhotoStrip({
             href={photo.src}
             target="_blank"
             rel="noopener noreferrer"
-            className="block rounded focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            className="block rounded-frame transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             <Image
               src={photo.src}

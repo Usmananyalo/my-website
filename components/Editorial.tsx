@@ -1,121 +1,248 @@
 import Image from "next/image";
 import Link from "next/link";
 
-// Shared pieces for the editorial pages (Home, About, Ventures, Research).
+// Shared pieces for every page, following docs/home-design.html and
+// docs/about-design.html. Sizes and colours come from the tokens in app/globals.css.
 
-/** Body text: dark, 17–18px, about 65 characters per line (32em). Grey is only for dates and small labels. */
-export const bodyText =
-  "max-w-[32em] text-[17px] leading-relaxed text-pretty text-foreground md:text-lg";
+export const focusRing =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
-/** Gap between sections: 32px on phones, 48px on desktop. */
-export const sectionSpacing = "mt-8 md:mt-12";
+/** Body text, 17px. */
+export const bodyText = "text-body text-pretty";
 
-/** Title column on the left, content on the right. One column on phones. */
-export const rowColumns =
-  "grid gap-4 md:grid-cols-[11rem_minmax(0,1fr)] md:gap-10 lg:grid-cols-[16rem_minmax(0,1fr)] lg:gap-16";
+/** Small grey text: labels, dates, technologies. */
+export const metaText = "text-meta text-muted";
 
-/** How a section is separated from the one above it. */
-export const sectionStyles = {
-  /** Thin border above, with a gap. */
-  line: `${sectionSpacing} border-t border-border pt-6 md:pt-8`,
-  /** No border, white. For alternating with `band`. */
-  plain: "py-8 md:py-10",
-  /** Soft grey background across the full window width. */
-  band: "bg-background-soft py-8 md:py-10 shadow-[0_0_0_100vmax_var(--color-background-soft)] [clip-path:inset(0_-100vmax)]",
+/** Thin line above a row in a list. */
+export const rowLine = "border-t border-border";
+
+const tones = {
+  white: "bg-background",
+  soft: "bg-background-soft",
+  accent: "bg-accent text-on-accent",
 };
 
-export type SectionStyle = keyof typeof sectionStyles;
+export type Tone = keyof typeof tones;
 
-/** Section title, the same size on every editorial section. */
-export const rowTitle = "text-xl font-semibold tracking-tight md:text-lg";
-
-const linkClass =
-  "inline-block rounded font-medium text-accent underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
-/** A link inside the site, in the accent colour. */
-export function TextLink({
-  href,
+/** A full-width band with the page column inside. */
+export function Section({
+  tone = "white",
+  id,
+  labelledBy,
+  className = "py-section",
   children,
-  className = "",
 }: {
-  href: string;
-  children: React.ReactNode;
+  tone?: Tone;
+  id?: string;
+  /** Id of the section's heading. */
+  labelledBy?: string;
+  /** Padding; a normal section by default. */
   className?: string;
+  children: React.ReactNode;
 }) {
   return (
-    <Link href={href} className={`${linkClass} ${className}`}>
-      {children}
-    </Link>
+    <section id={id} aria-labelledby={labelledBy} className={`scroll-mt-4 ${tones[tone]} ${className}`}>
+      <div className="container-page">{children}</div>
+    </section>
   );
 }
 
-/** Section: title in a narrow left column, content on the right. One column on phones. */
-export function Row({
+/** Section heading. */
+export function SectionHeading({
   id,
-  title,
-  variant = "line",
+  className = "",
   children,
 }: {
   id: string;
-  title: string;
-  variant?: SectionStyle;
+  className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <section aria-labelledby={id} className={`${sectionStyles[variant]} ${rowColumns}`}>
-      <h2 id={id} className={rowTitle}>
-        {title}
-      </h2>
-      <div className="min-w-0">{children}</div>
-    </section>
+    <h2 id={id} className={`text-h2 font-semibold text-balance ${className}`}>
+      {children}
+    </h2>
   );
 }
 
 /**
- * Large page heading with an optional intro paragraph and content below
- * (e.g. buttons). With a photo: text on the left, photo on the right at 4:5,
- * cropped to head and shoulders; the photo goes below the text on phones.
+ * Two columns that wrap: a narrow one on the left (usually the heading) and a
+ * wider one on the right. One column on small screens.
  */
-export function Intro({
-  heading,
-  text,
-  photo,
-  className = "",
+export function Split({
+  aside,
+  children,
+  className = "gap-y-7",
+}: {
+  aside: React.ReactNode;
+  children: React.ReactNode;
+  /** Gap between the columns once they wrap. */
+  className?: string;
+}) {
+  return (
+    <div className={`flex flex-wrap gap-x-wide ${className}`}>
+      <div className="flex min-w-0 flex-[2_1_320px] flex-col gap-2">{aside}</div>
+      <div className="min-w-0 flex-[3_1_460px]">{children}</div>
+    </div>
+  );
+}
+
+/** Heading at the top of a page, with optional intro text below. */
+export function PageHeader({
+  title,
+  intro,
   children,
 }: {
-  heading: React.ReactNode;
-  text?: string;
-  photo?: { src: string; alt: string } | null;
-  className?: string;
+  title: React.ReactNode;
+  intro?: React.ReactNode;
   children?: React.ReactNode;
 }) {
   return (
-    <section
-      className={`grid items-center gap-8 pt-2 md:pt-4 ${
-        photo ? "md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] md:gap-12 lg:gap-16" : ""
-      } ${className}`}
-    >
-      <div className="min-w-0">
-        <h1 className="max-w-4xl text-[2rem] leading-tight font-semibold tracking-tight text-balance sm:text-5xl lg:text-6xl">
-          {heading}
-        </h1>
-        {text && <p className={`mt-5 ${bodyText}`}>{text}</p>}
+    <Section className="pt-[clamp(36px,4.5vw,64px)] pb-[clamp(36px,4.5vw,60px)]">
+      <h1 className="text-display font-semibold text-balance">{title}</h1>
+      {intro && <div className="mt-[22px] flex max-w-[600px] flex-col gap-3 text-intro text-pretty">{intro}</div>}
+      {children}
+    </Section>
+  );
+}
+
+export const linkClass = `inline-flex min-h-11 items-center rounded-sm text-[16px] font-medium text-accent underline decoration-1 underline-offset-[5px] transition-colors hover:decoration-2 hover:text-accent-hover ${focusRing}`;
+
+function isExternal(href: string) {
+  return /^https?:\/\//.test(href);
+}
+
+/**
+ * Underlined link. Pages of this site use client-side navigation; other sites
+ * open in a new tab.
+ */
+export function TextLink({
+  href,
+  children,
+  className = "",
+  srContext,
+}: {
+  href: string;
+  children: React.ReactNode;
+  className?: string;
+  /** Extra words for screen readers, e.g. what the link is about. */
+  srContext?: string;
+}) {
+  const extra = srContext ? <span className="sr-only">: {srContext}</span> : null;
+  if (href.startsWith("/") || href.startsWith("#")) {
+    return (
+      <Link href={href} className={`${linkClass} ${className}`}>
+        {children}
+        {extra}
+      </Link>
+    );
+  }
+  if (isExternal(href)) {
+    return (
+      <a href={href} target="_blank" rel="noopener noreferrer" className={`${linkClass} ${className}`}>
+        {children}
+        {srContext ? <span className="sr-only">: {srContext} (opens in a new tab)</span> : <span className="sr-only"> (opens in a new tab)</span>}
+      </a>
+    );
+  }
+  return (
+    <a href={href} className={`${linkClass} ${className}`}>
+      {children}
+      {extra}
+    </a>
+  );
+}
+
+const buttons = {
+  /** Navy button on a white background. */
+  solid: `bg-accent text-on-accent hover:bg-accent-hover ${focusRing}`,
+  /** White button on navy. */
+  light:
+    "bg-background text-foreground hover:bg-light-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-accent",
+  /** Outlined button on navy. */
+  outline:
+    "border border-on-accent-line text-on-accent hover:bg-on-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-accent",
+};
+
+export function Button({
+  href,
+  variant = "solid",
+  className = "",
+  children,
+}: {
+  href: string;
+  variant?: keyof typeof buttons;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  const classes = `inline-flex min-h-12 items-center rounded-button px-[22px] text-[16px] font-medium transition-colors ${buttons[variant]} ${className}`;
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={classes}>
+        {children}
+      </Link>
+    );
+  }
+  return (
+    <a href={href} className={classes}>
+      {children}
+    </a>
+  );
+}
+
+/** A row in a list: a title, grey text below it, and an optional link on the right. */
+export function ListRow({
+  title,
+  text,
+  action,
+  children,
+}: {
+  title: React.ReactNode;
+  text?: React.ReactNode;
+  action?: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  return (
+    <div className={`flex flex-wrap items-center justify-between gap-x-6 gap-y-0.5 py-4 ${rowLine}`}>
+      <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-[3px]">
+        <h3 className="text-title-sm font-semibold">{title}</h3>
+        {text && <p className={metaText}>{text}</p>}
         {children}
       </div>
+      {action}
+    </div>
+  );
+}
 
-      {photo && (
-        <div className="relative aspect-[4/5] w-full max-w-[20rem] overflow-hidden rounded-lg border border-border bg-background-soft md:max-w-none">
-          {/* Zoomed slightly so the frame shows head and shoulders. */}
-          <Image
-            src={photo.src}
-            alt={photo.alt}
-            fill
-            sizes="(min-width: 1200px) 370px, (min-width: 768px) 33vw, 320px"
-            className="origin-[50%_13%] scale-[1.35] object-cover"
-            priority
-          />
-        </div>
-      )}
-    </section>
+/** A photo cropped to a fixed shape, with rounded corners. */
+export function FramedPhoto({
+  src,
+  alt,
+  ratio = "aspect-[4/3]",
+  sizes,
+  className = "",
+  imageClassName = "",
+  preload = false,
+}: {
+  src: string;
+  alt: string;
+  /** Tailwind aspect-ratio class. */
+  ratio?: string;
+  sizes: string;
+  className?: string;
+  /** e.g. a colour filter. */
+  imageClassName?: string;
+  preload?: boolean;
+}) {
+  return (
+    <div className={`relative w-full overflow-hidden rounded-frame ${ratio} ${className}`}>
+      <Image
+        src={src}
+        alt={alt}
+        fill
+        sizes={sizes}
+        className={`object-cover ${imageClassName}`}
+        preload={preload}
+      />
+    </div>
   );
 }

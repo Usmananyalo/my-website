@@ -35,6 +35,10 @@ export const universityRecognition: InfoItem[] = [
         alt: "Usman holding two AIU certificates of appreciation",
       },
     ],
+    link: {
+      label: "View certificate",
+      href: "/certificates/sci-certificates-2026.jpg",
+    },
   },
 ];
 
@@ -55,6 +59,10 @@ export const certifications: InfoItem[] = [
       },
     ],
     link: {
+      label: "View certificate",
+      href: "/certificates/pcep.jpg",
+    },
+    secondaryLink: {
       label: "Verify credential",
       href: "https://verify.openedg.org/?id=C0du.Cw1u.EHVA",
     },
@@ -69,6 +77,10 @@ export const certifications: InfoItem[] = [
       alt: "Certificate of Completion for Preview of Blockchain & Digital Trust: Beyond Cryptocurrency, issued to Usman Anyalo Usman",
     },
     link: {
+      label: "View certificate",
+      href: "/certificates/blockchain-mimos.jpg",
+    },
+    secondaryLink: {
       label: "Verify credential",
       href: "https://certasign.malaysiablockchain.my/verify?id=CERT-20260910-449ED6",
     },
@@ -83,9 +95,37 @@ export const certifications: InfoItem[] = [
       alt: "Google IT Support Professional Certificate from Coursera, issued to Usman Anyalo Usman",
     },
     link: {
+      label: "View certificate",
+      href: "/certificates/google-it-support.jpg",
+    },
+    secondaryLink: {
       label: "Verify credential",
       href: "https://coursera.org/verify/professional-cert/P9HUCK4AYZHY",
     },
+  },
+];
+
+export const workshopsAndTraining: InfoItem[] = [
+  {
+    label: "UDZ International Institute",
+    title: "Design Mastery: From Skillset to Income",
+    date: "October 2025",
+    detail: "Passed the final assessment.",
+    image: {
+      src: "/certificates/design-mastery-2025.jpg",
+      alt: "Design Mastery: From Skillset to Income certificate issued to Usman Anyalo Usman",
+    },
+    link: { label: "View certificate", href: "/certificates/design-mastery-2025.jpg" },
+  },
+  {
+    label: "AIU",
+    title: "Mastering Emotional Intelligence in Leadership",
+    date: "16 June 2025",
+    image: {
+      src: "/certificates/emotional-intelligence-2025.jpg",
+      alt: "AIU certificate for Mastering Emotional Intelligence in Leadership, issued to Usman Anyalo Usman",
+    },
+    link: { label: "View certificate", href: "/certificates/emotional-intelligence-2025.jpg" },
   },
 ];
 
@@ -97,14 +137,9 @@ export const activities: InfoItem[] = [
     detail: "Attendee.",
     description:
       "Met employers and explored careers across different industries.",
-    photos: [
-      {
-        src: "/certificates/penang-career-fair-2026.jpg",
-        alt: "Usman at the Penang Career Fair 2026",
-      },
-    ],
   },
   {
+    label: "Universiti Utara Malaysia",
     title: "UUM Career Fair 2026",
     date: "18 May 2026",
     detail: "Represented AIU.",
@@ -120,9 +155,38 @@ export const activities: InfoItem[] = [
     },
   },
   {
+    label: "Al-Qisc, AIU",
+    title: "Exploring Sunnah Bootcamp 2025",
+    date: "17–20 October 2025",
+    detail: "Participant.",
+    image: {
+      src: "/certificates/sunnah-bootcamp-2025.jpg",
+      alt: "Certificate of participation for Exploring Sunnah Bootcamp 2025, issued to Usman Anyalo Usman",
+    },
+    link: { label: "View certificate", href: "/certificates/sunnah-bootcamp-2025.jpg" },
+  },
+  {
+    label: "Universiti Utara Malaysia",
+    title: "I-Future UUM 2025: International Young Future Leaders Summit",
+    date: "19 June 2025",
+    detail: "Participant, selected by AIU.",
+    image: {
+      src: "/certificates/ifuture-uum-2025.jpg",
+      alt: "I-Future UUM 2025 participant certificate issued to Usman Anyalo Usman",
+    },
+    link: {
+      label: "View certificate",
+      href: "/certificates/ifuture-uum-2025.jpg",
+    },
+  },
+  {
     label: "Cybersecurity Week 2026, AIU",
     title: "CTF Competition",
     detail: "Participant.",
+    image: {
+      src: "/certificates/ctf-2026.jpg",
+      alt: "Cybersecurity Week 2026 CTF Competition certificate for Usman Anyalo Usman",
+    },
     link: { label: "View certificate", href: "/certificates/ctf-2026.jpg" },
   },
   {
@@ -133,24 +197,21 @@ export const activities: InfoItem[] = [
       "A two-day AI and Web3 event for builders, held during the Malaysia Blockchain Week season. Sessions covered AI, blockchain, digital infrastructure and startups.",
     photos: [
       {
-        src: "/certificates/chainvibe-stage.jpg",
-        alt: "Usman on stage at ChainVibe KL 2026",
-      },
-      {
         src: "/certificates/chainvibe-kl-2026.jpg",
-        alt: "ChainVibe KL event screen",
+        alt: "ChainVibe KL 2026 event screen in Kuala Lumpur",
       },
     ],
+    link: { label: "View photo", href: "/certificates/chainvibe-kl-2026.jpg" },
   },
   {
-    label: "Universiti Utara Malaysia",
-    title: "I-Future UUM 2025: International Young Future Leaders Summit",
-    date: "19 June 2025",
-    detail: "Participant, selected by AIU.",
-    link: {
-      label: "View certificate",
-      href: "/certificates/ifuture-uum-2025.jpg",
+    label: "Finance Students' Society, AIU",
+    title: "From Bay al-Sarf to Forex Trading: Understanding Currency Exchange Through a Shariah Lens",
+    detail: "Participant.",
+    image: {
+      src: "/certificates/finance-sharing-session.jpg",
+      alt: "Finance Students' Society certificate for the currency exchange sharing session, issued to Usman Anyalo Usman",
     },
+    link: { label: "View certificate", href: "/certificates/finance-sharing-session.jpg" },
   },
 ];
 
@@ -160,5 +221,6 @@ export const achievementGroups = [
   { id: "client-recognition", title: "Client recognition", items: clientRecognition },
   { id: "university-recognition", title: "University recognition", items: universityRecognition },
   { id: "certifications", title: "Certifications", items: certifications },
+  { id: "workshops-and-training", title: "Workshops and training", items: workshopsAndTraining },
   { id: "activities", title: "Activities and events", items: activities },
 ];

@@ -1,90 +1,138 @@
-import { leadership as allLeadership } from "@/data/experience";
+import { certifications } from "@/data/achievements";
 import { deansList, degree } from "@/data/education";
-import { projects } from "@/data/projects";
-import { research } from "@/data/research";
+import { findRole, leadership as allLeadership, work } from "@/data/experience";
+import type { WorkEntry } from "@/data/home";
+import { research, researchPage } from "@/data/research";
+import { ngFirstTech, venturesPage } from "@/data/ventures";
 
-// Text for the About page. Leadership roles come from data/experience.ts.
+// Text for the About page (docs/about-design.html). Facts such as dates,
+// links and roles come from the other data files.
+
+const ubuntu = findRole(work, "Software Engineer (Contract)", "UbuntuEducation (remote)");
 
 export const intro = {
-  heading: "I build software, and I want to build the companies behind it.",
-  text: "I'm Usman Anyalo Usman, a Nigerian software developer studying Computer Science in Malaysia. I work mainly on full-stack and backend development, and I add AI where it makes a product more useful.",
+  heading: ["Software Engineer", "& Technology Builder"],
+  text: "I'm Usman Anyalo Usman, a Computer Science student and software developer based in Malaysia. My work focuses on full-stack engineering, backend development and AI-powered applications. I'm interested in building useful technology, exploring intelligent systems and developing products that address real-world problems.",
+  button: { label: "See my work", href: "#work" },
 };
 
-export type AboutRow = {
-  id: string;
-  title: string;
-  text: string;
-  link?: { label: string; href: string };
+/** Three short facts under the intro. */
+export const highlights = [
+  { title: "UbuntuEducation", text: "Contract software engineer, 2026" },
+  { title: "ISBCE 2026", text: "Presented research on phishing detection" },
+  { title: ngFirstTech.name, text: `Founder, since ${ngFirstTech.dates?.split(" – ")[0]}` },
+];
+
+export const workOn = {
+  title: "What I work on",
+  items: [
+    {
+      title: "Software engineering",
+      text: "Full-stack applications with TypeScript, React, Next.js, Node.js and PostgreSQL, including access control, automated testing and deployment.",
+    },
+    {
+      title: "Artificial intelligence",
+      text: "AI features inside working products: chat, speech, and answers based on stored content, with controls for usage and cost.",
+    },
+    {
+      title: "Research and technical exploration",
+      text: "Explainable machine learning, cybersecurity and applied prediction models.",
+    },
+    {
+      title: "Product development and entrepreneurship",
+      text: "Turning ideas into prototypes, working directly with clients, and running a technology initiative.",
+    },
+  ],
 };
 
-/** Small project pictures under "What I build", from data/projects.ts. */
-export const buildProjects = ["UbuntuEducation", "DeeJas Diversia"]
-  .map((name) => projects.find((project) => project.name === name))
-  .filter((project) => project !== undefined);
-
-/** Photo beside "What I'm exploring": the ISBCE 2026 presentation. */
-export const exploringPhoto = research.feature;
-
-export const build: AboutRow = {
-  id: "build",
-  title: "What I build",
-  text: "For a client, I handled most of the development of UbuntuEducation, an AI English-learning platform with chat, speech, an Android version and more than 600 automated tests. I also built DeeJas Diversia's website, where customers send orders and the business manages them from a private dashboard.",
-  link: { label: "See projects", href: "/projects" },
+export const aboutWork = {
+  title: "Selected engineering work",
+  featured: [
+    {
+      name: "UbuntuEducation",
+      label: `Contract, ${ubuntu.dates}`,
+      text: "An AI English-learning platform for web and Android. I handled most of the development, from the interface to the database, with more than 600 automated tests.",
+    },
+    {
+      name: "DeeJas Diversia",
+      label: "Freelance client project",
+      text: "A business website where customers send orders, with a private dashboard to manage them. The client recognised the work with a signed certificate.",
+    },
+  ] satisfies WorkEntry[],
+  more: [
+    {
+      name: "Career Compass",
+      label: "Personal project, prototype",
+      text: "An AI career guide that compares career paths and gives personal advice. I designed and built the prototype, and entered it in the Career OS Hackathon 2026.",
+    },
+  ] satisfies WorkEntry[],
 };
 
-export const exploring: AboutRow = {
-  id: "exploring",
-  title: "What I'm exploring",
-  text: "With my co-author, Leelavathi Rajamanickam, I presented a paper on phishing website detection at ISBCE 2026. I'm interested in AI that people can understand and check.",
-  link: { label: "See research", href: "/research" },
+/** "Explainable AI" becomes "explainable AI". */
+const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1);
+
+export const aboutResearch = {
+  title: "Research and academic interests",
+  photo: research.feature,
+  paragraphs: [
+    "With my co-author, Leelavathi Rajamanickam, I presented a paper at ISBCE 2026 that compares classification models for detecting phishing websites, using feature selection and explainable machine learning.",
+    "I also built a model that predicts whether an NBA rookie’s career will last five years, reaching 72% test accuracy.",
+  ],
+  interests: `Interests: ${researchPage.interests.items.map(lowerFirst).join(", ")}`,
 };
 
-export const starting: AboutRow = {
-  id: "starting",
-  title: "What I'm starting",
-  text: "I founded NG First Tech in May 2024 to work on software, IT support and digital solutions. It is where I learn how technology and business fit together.",
-  link: { label: "See ventures", href: "/ventures" },
+export const aboutVentures = {
+  title: `Entrepreneurship and ${ngFirstTech.name}`,
+  meta: `${ngFirstTech.role}, ${ngFirstTech.dates}`,
+  lead: `${ngFirstTech.name} is my technology initiative for software development, IT support and digital solutions. I work on web and software projects and coordinate requirements and technical delivery.`,
+  text: `In the long term, I want to build technology companies that use software and AI to solve practical problems, in Africa and beyond. ${venturesPage.exploring.note}`,
 };
 
-/** Finds a role in data/experience.ts; `organization` overrides how it is shown here. */
-function role(name: string, organizationInData: string, organization = organizationInData) {
-  const found = allLeadership.find(
-    (item) => item.role === name && item.organization === organizationInData,
-  );
-  if (!found) throw new Error(`Role not found in data/experience.ts: ${name}`);
-  return { role: found.role, organization };
+function certificate(title: string) {
+  const found = certifications.find((item) => item.title === title);
+  if (!found) throw new Error(`Certificate not found in data/achievements.ts: ${title}`);
+  return found;
 }
 
-/** Photo beside the Leadership list: the EXCO certificate, from data/experience.ts. */
-export const leadershipPhoto = allLeadership.find((item) => item.photo)?.photo;
+const pcep = certificate("PCEP – Certified Entry-Level Python Programmer");
+const googleIt = certificate("Google IT Support Professional Certificate");
 
-export const leadership = {
-  id: "leadership",
-  title: "Leadership",
-  items: [
-    role("Vice President of Membership", "AIU Toastmasters"),
-    role(
-      "EXCO Member, Community Outreach and Collaboration",
-      "School of Computing and Informatics Committee, AIU",
-    ),
-    role("Developer and Exco of ICT", "AIU Al-Qist Developer Team"),
-    role("Committee Member", "Cybersecurity Week 2026, AIU", "Cybersecurity Week 2026"),
-    role("Committee Member", "Kedah Maker Fair (KMF) 2026, AIU", "Kedah Maker Fair (KMF) 2026"),
+export const aboutEducation = {
+  title: "Education and professional development",
+  rows: [
+    { title: degree.title, text: `${degree.institution}. Expected ${degree.expected}.` },
+    { title: deansList.title.replace("'", "’"), text: deansList.period },
+    { title: pcep.title, text: "Python Institute, October 2026. Score 97%.", verify: pcep.secondaryLink?.href },
+    { title: googleIt.title, text: "Google and Coursera, August 2026", verify: googleIt.secondaryLink?.href },
   ],
-  link: { label: "See experience", href: "/experience" },
+  verifyLabel: "Verify",
 };
 
-export const education: AboutRow = {
-  id: "education",
-  title: "Education",
-  text: `${degree.title}, ${degree.institution}. Expected graduation: ${degree.expected}.`,
+const role = (name: string, organization: string) => findRole(allLeadership, name, organization);
+const toastmasters = role("Vice President of Membership", "AIU Toastmasters");
+const exco = role("EXCO Member, Community Outreach and Collaboration", "School of Computing and Informatics Committee, AIU");
+const alQisc = role("Developer and Exco of ICT", "AIU Al-Qur'an and Islamic Club (Al-Qisc)");
+const cyberWeek = role("Committee Member", "Cybersecurity Week 2026, AIU");
+const makerFair = role("Committee Member", "Kedah Maker Fair (KMF) 2026, AIU");
+
+/** Without the ", AIU" or "(KMF)" notes used on /experience. */
+const plain = (organization: string) => organization.replace(/, AIU$/, "").replace(" (KMF)", "");
+
+export const aboutLeadership = {
+  title: "Leadership and community",
+  rows: [
+    { title: toastmasters.role, text: `${toastmasters.organization}, ${toastmasters.dates}` },
+    { title: exco.role, text: `${plain(exco.organization)}, ${exco.dates}` },
+    { title: alQisc.role, text: `${alQisc.organization}, ${alQisc.dates}` },
+    {
+      title: cyberWeek.role,
+      text: `${plain(cyberWeek.organization)} and ${plain(makerFair.organization)}`,
+    },
+  ],
+  photo: exco.photo,
+  caption: "Receiving my EXCO certificate, December 2026",
 };
 
-/** Shown under Education. */
-export const award = { title: deansList.title, detail: deansList.period };
-
-export const goingTo: AboutRow = {
-  id: "going",
-  title: "Where I'm going",
-  text: "I want to grow as an engineer on ambitious teams, continue into postgraduate study, and build technology companies that solve practical problems in Africa and beyond.",
+export const aboutContact = {
+  title: "Let’s talk",
 };

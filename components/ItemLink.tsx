@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { TextLink, linkClass } from "@/components/Editorial";
 import { publicFile } from "@/lib/images";
 
 type ItemLinkProps = {
@@ -9,36 +9,27 @@ type ItemLinkProps = {
   className?: string;
 };
 
-const linkClass =
-  "self-start rounded font-medium text-accent underline underline-offset-4 hover:no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
-
 /**
- * Links to a page of this site (e.g. "/projects") open in the same tab.
- * Files and other sites open in a new tab; files in public/ are hidden if missing.
+ * A link about one item. Pages of this site open in the same tab; files and
+ * other sites open in a new tab. Files in public/ are hidden if missing.
  */
-export default function ItemLink({ label, href, context, className = "" }: ItemLinkProps) {
-  const isPage = href.startsWith("/") && !/\.[a-z0-9]+$/i.test(href);
-  if (isPage) {
+export default function ItemLink({ label, href, context, className = "self-start" }: ItemLinkProps) {
+  const isFile = href.startsWith("/") && /\.[a-z0-9]+$/i.test(href);
+
+  if (isFile) {
+    const file = publicFile(href);
+    if (!file) return null;
     return (
-      <Link href={href} className={`${linkClass} ${className}`}>
+      <a href={file} target="_blank" rel="noopener noreferrer" className={`${linkClass} ${className}`}>
         {label}
-        <span className="sr-only">: {context}</span>
-      </Link>
+        <span className="sr-only">: {context} (opens in a new tab)</span>
+      </a>
     );
   }
 
-  const target = href.startsWith("/") ? publicFile(href) : href;
-  if (!target) return null;
-
   return (
-    <a
-      href={target}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`${linkClass} ${className}`}
-    >
+    <TextLink href={href} srContext={context} className={className}>
       {label}
-      <span className="sr-only">: {context} (opens in a new tab)</span>
-    </a>
+    </TextLink>
   );
 }

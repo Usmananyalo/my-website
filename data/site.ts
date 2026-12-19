@@ -3,10 +3,24 @@ export const siteUrl = "https://example.com";
 
 export const siteName = "Usman Anyalo Usman";
 
-export const profilePhoto = {
-  image: "usman",
-  alt: "Portrait of Usman Anyalo Usman",
+/** Photos of the owner in public/images, without extension. */
+export const photos = {
+  /** Cut-out on the navy homepage banner. */
+  cutout: { image: "usman-cutout", alt: "Usman Anyalo Usman" },
+  /** Portrait at the top of /about. */
+  portrait: { image: "usman-portrait", alt: "Portrait of Usman Anyalo Usman" },
 };
+
+/** Links in the header, in order. */
+export const navLinks = [
+  { href: "/", label: "Home" },
+  { href: "/about", label: "About" },
+  { href: "/projects", label: "Projects" },
+  { href: "/ventures", label: "Ventures" },
+  { href: "/research", label: "Research" },
+  { href: "/achievements", label: "Achievements" },
+  { href: "/contact", label: "Contact" },
+];
 
 export const pageDescriptions = {
   home: "Usman Anyalo Usman, software engineer and technology builder: full-stack software and AI products, NG First Tech, and research on how machine learning can detect phishing websites.",

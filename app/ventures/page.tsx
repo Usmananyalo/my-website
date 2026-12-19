@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import ItemLink from "@/components/ItemLink";
-import PageTitle from "@/components/PageTitle";
-import { Row, bodyText } from "@/components/Editorial";
+import { PageHeader, Section, SectionHeading, bodyText, metaText, rowLine } from "@/components/Editorial";
 import { getImageSize, publicFile } from "@/lib/images";
 import { pageDescriptions } from "@/data/site";
 import { ventureGroups, ventures, venturesPage, type Venture } from "@/data/ventures";
@@ -18,32 +17,29 @@ async function VentureEntry({ venture, label }: { venture: Venture; label: strin
   const meta = [label, venture.role, venture.dates].filter(Boolean).join(" · ");
 
   return (
-    <li className="py-8 first:pt-0 last:pb-0">
-      <h3 className="text-xl font-semibold">{venture.name}</h3>
-      <p className="mt-1 text-sm text-muted">{meta}</p>
-      <p className="mt-1 text-sm text-muted">
-        Status: <span className="font-medium text-foreground">{venture.status}</span>
-      </p>
-      <p className={`mt-3 ${bodyText}`}>{venture.summary}</p>
-      {venture.image && imageSrc && size && (
-        <Image
-          src={imageSrc}
-          alt={venture.image.alt}
-          width={size.width}
-          height={size.height}
-          sizes={`(min-width: 768px) ${Math.min(size.width, 640)}px, 100vw`}
-          className="mt-6 h-auto w-full max-w-[40rem] rounded border border-border"
-          style={{ maxWidth: Math.min(size.width, 640) }}
-        />
-      )}
-      {venture.link && (
-        <ItemLink
-          label={venture.link.label}
-          href={venture.link.href}
-          context={venture.name}
-          className="mt-4 inline-block"
-        />
-      )}
+    <li className={`grid gap-3 py-6 ${rowLine} md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] md:gap-wide`}>
+      <div className="flex min-w-0 flex-col gap-1">
+        <p className={metaText}>{meta}</p>
+        <h3 className="text-title-md font-semibold">{venture.name}</h3>
+        <p className={metaText}>
+          Status: <span className="font-medium text-foreground">{venture.status}</span>
+        </p>
+      </div>
+      <div className="flex min-w-0 flex-col items-start gap-3">
+        <p className={bodyText}>{venture.summary}</p>
+        {venture.image && imageSrc && size && (
+          <Image
+            src={imageSrc}
+            alt={venture.image.alt}
+            width={size.width}
+            height={size.height}
+            sizes={`(min-width: 768px) ${Math.min(size.width, 640)}px, 100vw`}
+            className="h-auto w-full max-w-[40rem] rounded-frame border border-border"
+            style={{ maxWidth: Math.min(size.width, 640) }}
+          />
+        )}
+        {venture.link && <ItemLink label={venture.link.label} href={venture.link.href} context={venture.name} />}
+      </div>
     </li>
   );
 }
@@ -58,27 +54,40 @@ export default function VenturesPage() {
 
   return (
     <>
-      <PageTitle>Ventures</PageTitle>
-      <p className={`mt-4 ${bodyText}`}>{venturesPage.intro}</p>
+      <PageHeader title="Ventures" intro={venturesPage.intro} />
 
-      {groups.map((group) => (
-        <Row key={group.type} id={`${group.type}-heading`} title={group.title}>
-          <ul className="divide-y divide-border">
+      {groups.map((group, index) => (
+        <Section
+          key={group.type}
+          tone={index % 2 === 0 ? "soft" : "white"}
+          labelledBy={`${group.type}-heading`}
+        >
+          <SectionHeading id={`${group.type}-heading`}>{group.title}</SectionHeading>
+          <ul className="mt-4">
             {group.items.map((venture) => (
               <VentureEntry key={venture.name} venture={venture} label={group.label} />
             ))}
           </ul>
-        </Row>
+        </Section>
       ))}
 
-      <Row id="exploring-heading" title={venturesPage.exploring.title}>
-        <ul className="space-y-2 text-[17px] leading-relaxed text-foreground md:text-lg">
-          {venturesPage.exploring.areas.map((area) => (
-            <li key={area}>{area}</li>
-          ))}
-        </ul>
-        <p className={`mt-6 ${bodyText}`}>{venturesPage.exploring.note}</p>
-      </Row>
+      <Section tone="accent" id="exploring" labelledBy="exploring-heading">
+        <div className="flex flex-wrap gap-x-wide gap-y-7">
+          <div className="min-w-0 flex-[2_1_320px]">
+            <SectionHeading id="exploring-heading">{venturesPage.exploring.title}</SectionHeading>
+          </div>
+          <div className="min-w-0 flex-[3_1_460px]">
+            <ul className="border-t border-on-accent-line">
+              {venturesPage.exploring.areas.map((area) => (
+                <li key={area} className="border-b border-on-accent-line py-4 text-title-sm">
+                  {area}
+                </li>
+              ))}
+            </ul>
+            <p className="mt-5 text-body text-on-accent-muted">{venturesPage.exploring.note}</p>
+          </div>
+        </div>
+      </Section>
     </>
   );
 }

@@ -1,179 +1,172 @@
 import Image from "next/image";
-import Link from "next/link";
-import HomeProject from "@/components/HomeProject";
-import ItemLink from "@/components/ItemLink";
-import { Intro, Row, TextLink, bodyText, rowTitle, sectionStyles } from "@/components/Editorial";
-import { hasPicture } from "@/components/ProjectPicture";
-import { homeProjects } from "@/data/projects";
-import { profilePhoto } from "@/data/site";
-import { findImage, publicFile } from "@/lib/images";
-import { skillGroups } from "@/data/skills";
-import { homeResearchLink, research } from "@/data/research";
-import { educationItems } from "@/data/education";
-import { homeVenture } from "@/data/ventures";
-import { hero, homeSections } from "@/data/home";
-import { homeExperience, type ExperienceItem } from "@/data/experience";
+import {
+  Button,
+  FramedPhoto,
+  ListRow,
+  Section,
+  SectionHeading,
+  Split,
+  TextLink,
+  bodyText,
+  metaText,
+  rowLine,
+} from "@/components/Editorial";
+import { FeaturedWork, WorkRow } from "@/components/Work";
 import { contact } from "@/data/contact";
+import {
+  hero,
+  homeExperienceSection,
+  homeResearch,
+  homeVentures,
+  selectedWork,
+  skillsTitle,
+} from "@/data/home";
+import { getProject } from "@/data/projects";
+import { photos } from "@/data/site";
+import { skillGroups } from "@/data/skills";
+import { findImage, getImageSize } from "@/lib/images";
 
-const focusRing =
-  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
+// Follows docs/home-design.html.
 
-/** Emphasised first line inside a row, e.g. a name or title. */
-const lead = "text-[17px] leading-relaxed font-medium text-foreground md:text-lg";
-
-/** "Role, Organization" with the dates below in grey. */
-function ItemList({ items }: { items: ExperienceItem[] }) {
-  return (
-    <ul className="space-y-5 text-[17px] leading-relaxed md:text-lg">
-      {items.map((item) => (
-        <li key={`${item.role}-${item.organization}`} className="max-w-[32em]">
-          <h3 className="inline font-medium text-foreground">{item.role}</h3>
-          <span className="text-foreground">, {item.organization}</span>
-          {item.dates && <p className="text-base text-muted">{item.dates}</p>}
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-export default function Home() {
-  const photoSrc = findImage(profilePhoto.image);
-  const researchPhoto = research.feature ? publicFile(research.feature.src) : null;
-
-  // Projects with a picture alternate sides; text-only ones follow as compact rows.
-  const withPicture = homeProjects.filter(hasPicture);
-  const textOnly = homeProjects.filter((project) => !hasPicture(project));
+export default async function Home() {
+  const cutoutSrc = findImage(photos.cutout.image);
+  const cutoutSize = cutoutSrc ? await getImageSize(cutoutSrc) : null;
 
   return (
     <>
-      <Intro
-        heading={hero.heading}
-        text={hero.text}
-        photo={photoSrc ? { src: photoSrc, alt: profilePhoto.alt } : null}
-        className="pb-10 md:pb-14"
-      >
-        <div className="mt-8 flex flex-wrap gap-4">
-          <a
-            href="#projects"
-            className={`rounded-md bg-accent px-5 py-3 font-medium text-background hover:bg-foreground ${focusRing}`}
-          >
-            See my work
-          </a>
-          <Link
-            href="/contact"
-            className={`rounded-md border border-border bg-background px-5 py-3 font-medium text-foreground hover:bg-background-soft ${focusRing}`}
-          >
-            Get in touch
-          </Link>
-        </div>
-      </Intro>
-
-      <section
-        id="projects"
-        aria-labelledby="projects-heading"
-        className={`scroll-mt-4 ${sectionStyles.band}`}
-      >
-        <h2 id="projects-heading" className={rowTitle}>
-          {homeSections.projects}
-        </h2>
-        <div className="mt-6 space-y-12 md:mt-8 md:space-y-14">
-          {withPicture.map((project, i) => (
-            <HomeProject key={project.name} project={project} reverse={i % 2 === 1} priority={i === 0} />
-          ))}
-          {textOnly.length > 0 && (
-            <div className="space-y-6">
-              {textOnly.map((project) => (
-                <HomeProject key={project.name} project={project} />
-              ))}
-            </div>
-          )}
-        </div>
-      </section>
-
-      <Row id="ventures-heading" title={homeSections.ventures} variant="plain">
-        <p className={lead}>
-          {homeVenture.venture.name}
-          {homeVenture.venture.role && (
-            <span className="font-normal"> · {homeVenture.venture.role}</span>
-          )}
-        </p>
-        {homeVenture.venture.dates && (
-          <p className="text-base text-muted">{homeVenture.venture.dates}</p>
-        )}
-        <p className={`mt-3 ${bodyText}`}>{homeVenture.text}</p>
-        <TextLink href={homeVenture.link.href} className="mt-5">
-          {homeVenture.link.label}
-        </TextLink>
-      </Row>
-
-      <Row id="research-heading" title={homeSections.research} variant="band">
-        <div
-          className={`grid gap-8 ${research.feature && researchPhoto ? "lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-10" : ""}`}
-        >
-          <div className="min-w-0">
-            <h3 className={`max-w-[32em] text-pretty ${lead}`}>{research.title}</h3>
-            {research.detail && <p className={`mt-3 ${bodyText}`}>{research.detail}</p>}
-            {research.description && <p className={`mt-3 ${bodyText}`}>{research.description}</p>}
-            <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3">
-              {research.link && (
-                <ItemLink label={research.link.label} href={research.link.href} context={research.title} />
-              )}
-              <TextLink href={homeResearchLink.href}>{homeResearchLink.label}</TextLink>
+      <Section tone="accent" className="overflow-hidden">
+        <div className="flex flex-wrap items-end gap-x-[clamp(24px,4vw,56px)] gap-y-2">
+          <div className="flex min-w-0 flex-[1_1_480px] flex-col gap-6 self-center pt-[clamp(48px,6vw,88px)] pb-[clamp(28px,6vw,88px)]">
+            <h1 className="text-hero font-semibold">
+              {hero.heading[0]}
+              <br />
+              {hero.heading[1]}
+            </h1>
+            <p className="max-w-[560px] text-[19px] leading-[1.65] text-pretty text-on-accent-soft">{hero.text}</p>
+            <div className="flex flex-wrap gap-3">
+              <Button href={hero.primary.href} variant="light">
+                {hero.primary.label}
+              </Button>
+              <Button href={hero.secondary.href} variant="outline">
+                {hero.secondary.label}
+              </Button>
             </div>
           </div>
-          {research.feature && researchPhoto && (
-            <div className="relative aspect-[4/3] w-full max-w-[20rem] overflow-hidden rounded-md border border-border bg-background lg:max-w-none">
+          {cutoutSrc && cutoutSize && (
+            <div className="min-w-[min(100%,300px)] flex-[0_1_560px] pt-8">
               <Image
-                src={researchPhoto}
-                alt={research.feature.alt}
-                fill
-                sizes="(min-width: 1024px) 288px, 320px"
-                className="object-cover"
+                src={cutoutSrc}
+                alt={photos.cutout.alt}
+                width={cutoutSize.width}
+                height={cutoutSize.height}
+                sizes="(min-width: 640px) 560px, 92vw"
+                className="block h-auto w-full"
+                preload
               />
             </div>
           )}
         </div>
-      </Row>
+      </Section>
 
-      <Row id="skills-heading" title={homeSections.skills} variant="plain">
-        <dl className="grid gap-x-10 gap-y-5 text-[17px] leading-relaxed sm:grid-cols-2 md:text-lg">
-          {skillGroups.map((group) => (
-            <div key={group.name} className="min-w-0">
-              <dt className="font-medium text-foreground">{group.name}</dt>
-              <dd className="text-foreground">{group.items.join(", ")}</dd>
-            </div>
+      <Section id="work" labelledBy="work-heading">
+        <div className="flex flex-col gap-stack">
+          <SectionHeading id="work-heading">{selectedWork.title}</SectionHeading>
+          {selectedWork.featured.map((entry, i) => (
+            <FeaturedWork key={entry.name} project={getProject(entry.name)} {...entry} reverse={i % 2 === 1} />
           ))}
-        </dl>
-      </Row>
+          <div>
+            {selectedWork.more.map((entry) => (
+              <WorkRow key={entry.name} project={getProject(entry.name)} {...entry} />
+            ))}
+            <TextLink href={selectedWork.link.href}>{selectedWork.link.label}</TextLink>
+          </div>
+        </div>
+      </Section>
 
-      <Row id="experience-heading" title={homeSections.experience} variant="band">
-        <ItemList items={homeExperience} />
-        <TextLink href="/experience" className="mt-5">
-          View all experience
-        </TextLink>
-      </Row>
-
-      <Row id="education-heading" title={homeSections.education} variant="plain">
-        <ItemList items={educationItems} />
-      </Row>
-
-      <section
-        aria-labelledby="contact-heading"
-        className="mt-2 rounded-lg bg-accent px-6 py-10 md:px-12 md:py-14"
-      >
-        <h2
-          id="contact-heading"
-          className="max-w-[20em] text-3xl font-semibold tracking-tight text-balance text-background md:text-4xl"
+      <Section tone="soft" id="ventures" labelledBy="ventures-heading">
+        <Split
+          className="gap-y-6"
+          aside={
+            <>
+              <SectionHeading id="ventures-heading">{homeVentures.title}</SectionHeading>
+              <p className={metaText}>{homeVentures.meta}</p>
+            </>
+          }
         >
-          {contact.heading}
-        </h2>
-        <a
-          href={`mailto:${contact.email}`}
-          className="mt-6 inline-block rounded-md bg-background px-5 py-3 font-medium text-accent hover:bg-background-soft focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background"
+          <div className="flex flex-col gap-3.5">
+            <p className="text-[20px] leading-normal text-pretty">{homeVentures.lead}</p>
+            <p className={`${bodyText} text-muted`}>{homeVentures.text}</p>
+            <div>
+              <TextLink href={homeVentures.link.href}>{homeVentures.link.label}</TextLink>
+            </div>
+          </div>
+        </Split>
+      </Section>
+
+      <Section id="research" labelledBy="research-heading">
+        <div className="flex flex-wrap-reverse items-center gap-x-wide gap-y-9">
+          <div className="flex min-w-0 flex-[1_1_440px] flex-col gap-4">
+            <SectionHeading id="research-heading">{homeResearch.title}</SectionHeading>
+            <h3 className="text-title-md font-semibold">{homeResearch.paper}</h3>
+            <p className={`${bodyText} text-muted`}>{homeResearch.text}</p>
+            <div>
+              <TextLink href={homeResearch.link.href}>{homeResearch.link.label}</TextLink>
+            </div>
+          </div>
+          <div className="min-w-[min(100%,300px)] flex-[0_1_480px]">
+            <FramedPhoto
+              src={homeResearch.photo.src}
+              alt={homeResearch.photo.alt}
+              sizes="(min-width: 640px) 480px, 92vw"
+              imageClassName="saturate-[.85] contrast-[1.04]"
+            />
+          </div>
+        </div>
+      </Section>
+
+      <Section tone="soft" labelledBy="skills-heading">
+        <div className="flex flex-col gap-8">
+          <SectionHeading id="skills-heading">{skillsTitle}</SectionHeading>
+          <div className="flex flex-wrap gap-x-8">
+            {skillGroups.map((group) => (
+              <div key={group.name} className={`flex min-w-0 flex-[1_1_210px] flex-col gap-1.5 py-5 ${rowLine}`}>
+                <h3 className="text-title-sm font-semibold">{group.name}</h3>
+                <p className="text-base leading-[1.6] text-muted">{group.items.join(", ")}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </Section>
+
+      <Section id="experience" labelledBy="experience-heading">
+        <Split
+          aside={
+            <>
+              <SectionHeading id="experience-heading">{homeExperienceSection.title}</SectionHeading>
+              <div>
+                <TextLink href={homeExperienceSection.link.href}>{homeExperienceSection.link.label}</TextLink>
+              </div>
+            </>
+          }
         >
-          {contact.buttonLabel}
-        </a>
-      </section>
+          {homeExperienceSection.rows.map((row) => (
+            <ListRow key={`${row.title}-${row.text}`} title={row.title} text={row.text} />
+          ))}
+        </Split>
+      </Section>
+
+      {/* Drawn over the footer's top line, which the design leaves out here. */}
+      <Section tone="accent" id="contact" labelledBy="contact-heading" className="relative z-10 -mb-px py-section">
+        <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-7">
+          <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-3">
+            <SectionHeading id="contact-heading">{contact.heading}</SectionHeading>
+            <p className={`${bodyText} text-on-accent-muted`}>{contact.intro}</p>
+          </div>
+          <Button href={`mailto:${contact.email}`} variant="light" className="px-6">
+            {contact.buttonLabel}
+          </Button>
+        </div>
+      </Section>
     </>
   );
 }
