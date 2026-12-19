@@ -1,70 +1,61 @@
-import Image from "next/image";
 import ItemLink from "@/components/ItemLink";
-import { bodyText, focusRing, metaText, rowLine } from "@/components/Editorial";
+import { Card, CardSpacer, CertificatePicture, OpenPicture, PhotoPicture } from "@/components/Card";
+import { bodyText, metaText } from "@/components/Editorial";
 import type { InfoItem, InfoPicture } from "@/data/research";
 import { publicFile } from "@/lib/images";
 
-/** Width of a card's large picture, for `sizes`: 3, 2 or 1 cards per row. */
-const largeSizes = "(min-width: 1240px) 360px, (min-width: 1024px) 30vw, (min-width: 700px) 45vw, 92vw";
-
-/**
- * A picture in a 4:3 frame. A certificate shows whole on the soft background;
- * a photo fills the frame. A click opens the full picture.
- */
-function Frame({ picture, sizes }: { picture: InfoPicture; sizes: string }) {
-  const certificate = picture.kind === "certificate";
-  return (
-    <a
-      href={picture.src}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={`relative block aspect-[4/3] overflow-hidden rounded-frame border border-border bg-background-soft transition-opacity hover:opacity-90 ${focusRing}`}
-    >
-      <Image
-        src={picture.src}
-        alt={picture.alt}
-        fill
-        sizes={sizes}
-        className={certificate ? "object-contain p-[6%]" : "object-cover"}
-        style={!certificate && picture.focus ? { objectPosition: picture.focus } : undefined}
-      />
-      <span className="sr-only"> (opens full picture in a new tab)</span>
-    </a>
+/** A certificate whole on the light panel, or a photo filling the area. */
+function Picture({ picture, sizes }: { picture: InfoPicture; sizes?: string }) {
+  return picture.kind === "certificate" ? (
+    <CertificatePicture src={picture.src} alt={picture.alt} sizes={sizes} />
+  ) : (
+    <PhotoPicture src={picture.src} alt={picture.alt} focus={picture.focus} sizes={sizes} />
   );
 }
 
-/** One achievement: its pictures (the first large, the rest small below it), then the text. */
+/**
+ * One achievement as an equal card: its first picture on top, any others small
+ * below it, then the text. A click on a picture opens it full size.
+ */
 export default function InfoCard({ item }: { item: InfoItem }) {
   const pictures = (item.pictures ?? []).filter((picture) => publicFile(picture.src));
   const [main, ...more] = pictures;
 
   return (
-    <li className={`flex min-w-0 flex-col pt-6 ${rowLine}`}>
-      {main && <Frame picture={main} sizes={largeSizes} />}
+    <Card
+      picture={
+        main && (
+          <OpenPicture href={main.src}>
+            <Picture picture={main} />
+          </OpenPicture>
+        )
+      }
+    >
       {more.length > 0 && (
-        <ul className="mt-3 grid grid-cols-4 gap-3">
+        <ul className="mb-2 grid grid-cols-4 gap-2">
           {more.map((picture) => (
-            <li key={picture.src}>
-              <Frame picture={picture} sizes="120px" />
+            <li key={picture.src} className="relative aspect-[16/10] overflow-hidden rounded-md border border-border">
+              <OpenPicture href={picture.src}>
+                <Picture picture={picture} sizes="96px" />
+              </OpenPicture>
             </li>
           ))}
         </ul>
       )}
-      <div className={`flex flex-col ${main ? "mt-5" : ""}`}>
-        {item.label && <p className={metaText}>{item.label}</p>}
-        <h3 className={`text-title-md font-semibold text-balance ${item.label ? "mt-1" : ""}`}>{item.title}</h3>
-        {item.date && <p className={`mt-1 ${metaText}`}>{item.date}</p>}
-        {item.detail && <p className={`mt-3 ${bodyText}`}>{item.detail}</p>}
-        {item.description && <p className={`mt-3 ${bodyText}`}>{item.description}</p>}
-        {(item.link || item.secondaryLink) && (
-          <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1">
-            {item.link && <ItemLink label={item.link.label} href={item.link.href} context={item.title} />}
-            {item.secondaryLink && (
-              <ItemLink label={item.secondaryLink.label} href={item.secondaryLink.href} context={item.title} />
-            )}
-          </div>
-        )}
-      </div>
-    </li>
+      {item.label && <p className={metaText}>{item.label}</p>}
+      <h3 className="text-title-md font-semibold text-balance">{item.title}</h3>
+      {item.date && <p className={metaText}>{item.date}</p>}
+      {item.detail && <p className={bodyText}>{item.detail}</p>}
+      {item.description && <p className={bodyText}>{item.description}</p>}
+      <CardSpacer />
+      {(item.link || item.secondaryLink) && (
+        <div className="flex flex-wrap gap-x-5">
+          {item.link && <ItemLink label={item.link.label} href={item.link.href} context={item.title} />}
+          {item.secondaryLink && (
+            <ItemLink label={item.secondaryLink.label} href={item.secondaryLink.href} context={item.title} />
+          )}
+        </div>
+      )}
+    </Card>
   );
 }

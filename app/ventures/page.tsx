@@ -74,14 +74,14 @@ export default function VenturesPage() {
       <Section tone="accent" id="exploring" labelledBy="exploring-heading">
         <Split aside={<SectionHeading id="exploring-heading">{venturesPage.exploring.title}</SectionHeading>}>
           <div>
-            <ul className="border-t border-on-accent-line">
+            <ul className="border-t border-on-navy-line">
               {venturesPage.exploring.areas.map((area) => (
-                <li key={area} className="border-b border-on-accent-line py-4 text-title-sm">
+                <li key={area} className="border-b border-on-navy-line py-4 text-title-sm">
                   {area}
                 </li>
               ))}
             </ul>
-            <p className="mt-5 text-body text-on-accent-muted">{venturesPage.exploring.note}</p>
+            <p className="mt-5 text-body text-on-navy-muted">{venturesPage.exploring.note}</p>
           </div>
         </Split>
       </Section>

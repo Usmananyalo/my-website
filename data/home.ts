@@ -1,23 +1,32 @@
 import { degree, deansList } from "@/data/education";
-import { findRole, homeExperience, shortDates, shortOrganization, work } from "@/data/experience";
+import { homeExperience, leadership, shortDates } from "@/data/experience";
+import { deejasCertificate } from "@/data/projects";
 import { research } from "@/data/research";
+import { siteName } from "@/data/site";
 import { ngFirstTech } from "@/data/ventures";
 
-// Text for the homepage (docs/home-design.html). Facts such as dates, links
-// and technologies come from the other data files.
-
-const ubuntu = findRole(work, "Software Engineer (Contract)", "UbuntuEducation (remote)");
+// Text for the homepage (docs/home-design-v2.html). Facts such as dates, links
+// and titles come from the other data files where they exist.
 
 /** "May 2024" from "May 2024 – Present". */
 const ngFirstTechStart = ngFirstTech.dates?.split(" – ")[0];
 
 export const hero = {
-  /** One line each. */
-  heading: ["Software Engineer", "& Technology Builder"],
-  text: `I'm Usman Anyalo Usman. I build full-stack software and AI products, run ${ngFirstTech.name}, a technology initiative, and research how machine learning can detect phishing websites.`,
-  primary: { label: "See my work", href: "#work" },
+  name: siteName,
+  role: "Software Engineer & Technology Builder",
+  text: `Computer Science student at ${degree.institution}. I build full-stack software and AI products for clients, research phishing detection, and founded ${ngFirstTech.name}.`,
+  primary: { label: "View projects", href: "#projects" },
   secondary: { label: "Get in touch", href: "/contact" },
+  photo: { src: "/images/usman-portrait.jpg", alt: "Portrait of Usman Anyalo Usman" },
 };
+
+/** The band of numbers below the first section. */
+export const stats = [
+  { value: "2", label: "client products live" },
+  { value: "600+", label: "automated tests on UbuntuEducation" },
+  { value: "1", label: "research paper presented" },
+  { value: "97%", label: "PCEP Python exam score" },
+];
 
 /** A project as shown on the homepage or /about. `name` is its name in data/projects.ts. */
 export type WorkEntry = {
@@ -28,67 +37,109 @@ export type WorkEntry = {
   text: string;
 };
 
-export const selectedWork = {
-  title: "Selected work",
-  /** With pictures, alternating sides. */
-  featured: [
-    {
-      name: "UbuntuEducation",
-      label: `Contract, ${ubuntu.dates}`,
-      text: "An AI English-learning platform for web and Android. I handled most of the development, from the interface to the database, with more than 600 automated tests.",
-    },
-    {
-      name: "DeeJas Diversia",
-      label: "Freelance client project",
-      text: "A business website where customers send orders, with a private dashboard to manage them. The client recognised the work with a signed certificate.",
-    },
-  ] satisfies WorkEntry[],
-  /** Text-only rows below. */
-  more: [
-    {
-      name: "Career Compass",
-      label: "Personal project, prototype",
-      text: "An AI career guide that compares career paths and gives personal advice. Entered in the Career OS Hackathon 2026.",
-    },
-    {
-      name: "NBA Rookie Career Prediction",
-      title: "NBA rookie career prediction",
-      label: "Machine learning project",
-      text: "A model that predicts whether a rookie’s career will last five years, with 72% test accuracy.",
-    },
-  ] satisfies WorkEntry[],
-  link: { label: "See all projects", href: "/projects" },
+/** A project card on the homepage. Picture and link come from data/projects.ts. */
+export type HomeProject = WorkEntry & {
+  /** Technologies shown, if fewer than the project's full list. */
+  tech?: string[];
+  /** Link label; the link goes to the project's site, or to /projects if it has none. */
+  linkLabel: string;
 };
 
-export const homeVentures = {
-  title: "Ventures",
-  meta: `${ngFirstTech.name}, founder since ${ngFirstTechStart}`,
-  lead: `${ngFirstTech.name} is my technology initiative for software development, IT support and digital solutions.`,
-  text: "It is the start of a longer goal: building technology companies that solve practical problems, in Africa and beyond.",
-  link: { label: "Explore ventures", href: "/ventures" },
+const featuredProjectItems: HomeProject[] = [
+  {
+    name: "UbuntuEducation",
+    label: "Contract, 2026",
+    text: "An AI English-learning platform with chat, speech and an Android app. I handled most of the development.",
+    tech: ["React", "Node.js", "PostgreSQL", "OpenAI API"],
+    linkLabel: "Visit site",
+  },
+  {
+    name: "DeeJas Diversia",
+    label: "Freelance client",
+    text: "A business website where customers send orders, with a private dashboard to manage them.",
+    tech: ["Next.js", "Tailwind CSS", "Supabase"],
+    linkLabel: "Visit site",
+  },
+  {
+    name: "Career Compass",
+    label: "Personal project, prototype",
+    text: "An AI career guide that compares career paths. Entered in the Career OS Hackathon 2026.",
+    linkLabel: "View project",
+  },
+];
+
+export const featuredProjects = {
+  title: "Featured projects",
+  link: { label: "View all projects", href: "/projects" },
+  items: featuredProjectItems,
 };
 
 export const homeResearch = {
   title: "Research",
   paper: research.title,
-  text: "Presented at ISBCE 2026, Albukhary International University, with co-author Leelavathi Rajamanickam.",
+  text: "Presented at ISBCE 2026 with co-author Leelavathi Rajamanickam.",
   link: { label: "Read about my research", href: "/research" },
   photo: { src: "/certificates/isbce-presenting-2.jpg", alt: "Usman presenting at ISBCE 2026" },
 };
 
-export const skillsTitle = "What I work with";
+export const featuredCertificates = {
+  title: "Featured certificates",
+  link: { label: "View all achievements", href: "/achievements" },
+  items: [
+    {
+      title: "Certificate of Appreciation",
+      text: "DeeJas Diversia, for building their website",
+      image: { src: deejasCertificate, alt: "DeeJas Diversia certificate of appreciation" },
+      link: { label: "View certificate", href: deejasCertificate },
+    },
+    {
+      title: "PCEP Certified Python Programmer",
+      text: "Python Institute, October 2026",
+      image: { src: "/certificates/pcep.jpg", alt: "PCEP certificate" },
+      link: { label: "Verify credential", href: "https://verify.openedg.org/?id=C0du.Cw1u.EHVA" },
+    },
+    {
+      title: "Google IT Support Professional",
+      text: "Google and Coursera, August 2026",
+      image: { src: "/certificates/google-it-support.jpg", alt: "Google IT Support certificate" },
+      link: { label: "Verify credential", href: "https://coursera.org/verify/professional-cert/P9HUCK4AYZHY" },
+    },
+  ],
+};
+
+/** "UbuntuEducation, remote" from "UbuntuEducation (remote)". */
+function organization(name: string) {
+  return name.replace(/ \(([^)]*)\)$/, ", $1");
+}
+
+/** "Dec 2027" from "December 2027". */
+function shortMonth(date: string) {
+  return date.replace(/^(\w{3})\w* /, "$1 ");
+}
 
 export const homeExperienceSection = {
   title: "Experience and education",
-  link: { label: "See full experience", href: "/experience" },
+  link: { label: "View full experience", href: "/experience" },
   rows: [
-    ...homeExperience.map((item) => ({
+    ...[...homeExperience, leadership[0]].map((item) => ({
       title: item.role,
-      text: `${shortOrganization(item)}, ${shortDates(item.dates)}`,
+      text: organization(item.organization),
+      dates: shortDates(item.dates),
     })),
     {
       title: degree.title,
-      text: `${degree.institution}, expected ${degree.expected}. Dean’s List, ${deansList.shortPeriod}.`,
+      text: `${degree.institution}. Dean’s List, ${deansList.shortPeriod}.`,
+      dates: `Expected ${shortMonth(degree.expected)}`,
     },
   ],
+};
+
+export const homeVentures = {
+  title: ngFirstTech.name,
+  text: `My technology initiative for software development, IT support and digital solutions, started in ${ngFirstTechStart}. In the long term, I want to build technology companies that solve practical problems, in Africa and beyond.`,
+  link: { label: "Explore ventures", href: "/ventures" },
+};
+
+export const homeContact = {
+  title: "Let’s work together",
 };

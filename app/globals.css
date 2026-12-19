@@ -1,50 +1,81 @@
 @import "tailwindcss";
 
-/* Design tokens, taken from docs/home-design.html and docs/about-design.html. */
+/* Light and dark ("dark:" prefix) follow data-theme on <html>, set before paint in app/layout.tsx. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Design tokens, taken from docs/home-design-v2.html and docs/about-design.html.
+   Colours marked "themed" change in dark mode (see [data-theme="dark"] below). */
 @theme {
+  /* Themed. */
   --color-background: #ffffff;
   --color-background-soft: #f7f8fa;
+  /* Cards, chips and secondary buttons. */
+  --color-card: #ffffff;
   --color-foreground: #171a21;
   --color-muted: #566073;
-  --color-accent: #244a73;
-  /* Darker accent for hovered buttons. */
-  --color-accent-hover: #1b3a5c;
   --color-border: #e1e5ea;
-  /* Light panel behind a website screenshot. */
-  --color-panel: #dce3eb;
-  /* Text and lines on the navy (accent) background. */
-  --color-on-accent: #ffffff;
-  --color-on-accent-soft: #e4ebf3;
-  --color-on-accent-muted: #d3deea;
-  --color-on-accent-line: #9db3cb;
-  /* White button hovered on navy. */
+  /* Links, current page, highlighted text. */
+  --color-accent: #244a73;
+  --color-accent-hover: #1b3a5c;
+
+  /* The same in both modes. */
+  /* Navy bands and primary buttons. */
+  --color-navy: #244a73;
+  --color-navy-hover: #1b3a5c;
+  /* Text and lines on navy. */
+  --color-on-navy: #ffffff;
+  --color-on-navy-soft: #dce5ef;
+  --color-on-navy-muted: #d3deea;
+  --color-on-navy-line: #9db3cb;
+  /* White button on navy, its text and hover. */
+  --color-paper: #ffffff;
+  --color-ink: #171a21;
   --color-light-hover: #e8eef5;
+  /* Light panel behind a screenshot or certificate, and text on it. */
+  --color-panel: #dce3eb;
+  --color-on-panel: #3f4b5e;
+  /* Panel behind the DeeJas Diversia screenshot. */
+  --color-deejas: #042c17;
 
   /* Page width: 1200px of content, plus side padding. */
   --container-page: 1200px;
   --spacing-gutter: clamp(20px, 4vw, 40px);
   /* Top and bottom padding of a section. */
   --spacing-section: clamp(56px, 7vw, 96px);
+  /* Top and bottom padding of the homepage's first section. */
+  --spacing-hero: clamp(40px, 5.5vw, 80px);
   /* Width from which two-column layouts sit side by side (the `split:` prefix). */
   --breakpoint-split: 700px;
+  /* Width from which the header shows all links instead of the Menu button (the `nav:` prefix). */
+  --breakpoint-nav: 800px;
   /* Gaps between columns. */
   --spacing-wide: clamp(40px, 6vw, 88px);
   --spacing-mid: clamp(32px, 5vw, 72px);
   --spacing-stack: clamp(44px, 5vw, 72px);
 
-  /* Homepage heading. Scales with its column (cqi), so it never reaches the photo. */
-  --text-hero: clamp(28px, 9.6cqi, 62px);
-  --text-hero--line-height: 1.07;
-  --text-hero--letter-spacing: -0.038em;
+  /* Homepage heading (the name), the line below it, and the numbers in the stats band. */
+  --text-hero: clamp(42px, 5.6vw, 78px);
+  --text-hero--line-height: 1.02;
+  --text-hero--letter-spacing: -0.045em;
+  --text-lead: clamp(20px, 1.8vw, 25px);
+  --text-lead--line-height: 1.35;
+  --text-lead--letter-spacing: -0.015em;
+  --text-stat: clamp(34px, 3.4vw, 46px);
+  --text-stat--line-height: 1.05;
+  --text-stat--letter-spacing: -0.03em;
   /* Heading at the top of every other page. */
   --text-display: clamp(34px, 3.9vw, 52px);
   --text-display--line-height: 1.1;
   --text-display--letter-spacing: -0.035em;
   /* Section heading. */
-  --text-h2: clamp(28px, 2.8vw, 36px);
+  --text-h2: clamp(28px, 2.8vw, 38px);
   --text-h2--line-height: 1.2;
-  --text-h2--letter-spacing: -0.025em;
+  --text-h2--letter-spacing: -0.028em;
   /* Item headings, largest to smallest. */
+  /* Card title. */
+  --text-title-card: 22px;
+  --text-title-card--line-height: 1.3;
+  --text-title-card--letter-spacing: -0.015em;
   --text-title-xl: 28px;
   --text-title-xl--line-height: 1.3;
   --text-title-xl--letter-spacing: -0.015em;
@@ -66,14 +97,19 @@
   --text-intro: 18px;
   --text-intro--line-height: 1.7;
   --text-meta: 15px;
-  --text-meta--line-height: 1.6;
+  --text-meta--line-height: 1.55;
   --text-caption: 14px;
   --text-caption--line-height: 1.5;
 
   --radius-frame: 10px;
-  --radius-button: 6px;
+  --radius-button: 8px;
+  --radius-card: 12px;
+  --radius-portrait: 16px;
   --shadow-screen: 0 18px 40px rgba(12, 28, 48, 0.28);
   --shadow-screen-soft: 0 18px 40px rgba(12, 28, 48, 0.2);
+  /* Phone screens and certificates inside a card. */
+  --shadow-card-phone: 0 14px 30px rgba(8, 20, 36, 0.3);
+  --shadow-card-certificate: 0 6px 18px rgba(8, 20, 36, 0.18);
 }
 
 @theme inline {
@@ -90,6 +126,18 @@
 
 :root {
   color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --color-background: #0f141b;
+  --color-background-soft: #141b24;
+  --color-card: #18202b;
+  --color-foreground: #edf1f6;
+  --color-muted: #a5b0bf;
+  --color-border: #2a3340;
+  --color-accent: #9cc3ec;
+  --color-accent-hover: #c3dbf4;
 }
 
 body {

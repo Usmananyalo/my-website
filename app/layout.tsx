@@ -19,9 +19,19 @@ export const metadata: Metadata = {
   description: pageDescriptions.home,
 };
 
+/**
+ * Runs before the first paint: applies the visitor's saved theme, so a dark
+ * page never flashes light. Light is the default. See components/ThemeToggle.tsx.
+ */
+const themeScript = `(function(){try{if(localStorage.getItem("theme")==="dark")document.documentElement.setAttribute("data-theme","dark")}catch(e){}})()`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
+    // The theme script may change data-theme before React hydrates.
+    <html lang="en" data-theme="light" suppressHydrationWarning className={`${geistSans.variable} h-full antialiased`}>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <Header />
         {/* Each page lays out its own full-width sections. */}

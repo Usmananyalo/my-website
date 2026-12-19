@@ -31,7 +31,7 @@ export const universityRecognition: InfoItem[] = [
         src: "/certificates/sci-certificates-2026.jpg",
         alt: "Usman holding two AIU certificates of appreciation",
         kind: "photo",
-        focus: "50% 25%",
+        focus: "50% 15%",
       },
     ],
     link: {

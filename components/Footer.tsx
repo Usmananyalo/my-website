@@ -6,7 +6,7 @@ export default function Footer() {
   return (
     <footer className="border-t border-border bg-background">
       <div className="container-page">
-        <div className="flex flex-wrap items-center justify-between gap-x-7 gap-y-1 py-[18px]">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-[18px]">
           <p className={metaText}>© 2026 {siteName}</p>
           <ul className="flex gap-6">
             {footerLinks.map((link) => (

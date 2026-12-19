@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cardGrid } from "@/components/Card";
 import InfoCard from "@/components/InfoCard";
 import { PageHeader, Section, SectionHeading, TextLink } from "@/components/Editorial";
 import { achievementGroups } from "@/data/achievements";
@@ -33,9 +34,11 @@ export default function AchievementsPage() {
           labelledBy={`${group.id}-heading`}
         >
           <SectionHeading id={`${group.id}-heading`}>{group.title}</SectionHeading>
-          <ul className="mt-8 grid gap-x-mid gap-y-12 split:grid-cols-2 lg:grid-cols-3">
+          <ul className={`mt-7 ${cardGrid}`}>
             {group.items.map((item) => (
-              <InfoCard key={item.title} item={item} />
+              <li key={item.title}>
+                <InfoCard item={item} />
+              </li>
             ))}
           </ul>
         </Section>

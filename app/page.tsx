@@ -1,113 +1,136 @@
 import Image from "next/image";
-import {
-  Button,
-  FramedPhoto,
-  ListRow,
-  Section,
-  SectionHeading,
-  Split,
-  TextLink,
-  bodyText,
-  metaText,
-  rowLine,
-} from "@/components/Editorial";
-import { FeaturedWork, WorkRow } from "@/components/Work";
+import { Button, Section, SectionHeading, TextLink, bodyText, metaText, rowLine } from "@/components/Editorial";
+import { Card, CardSpacer, CertificatePicture, autoCardGrid } from "@/components/Card";
+import { ProjectCardPicture } from "@/components/ProjectPicture";
+import TechIcon from "@/components/TechIcon";
 import { contact } from "@/data/contact";
 import {
+  featuredCertificates,
+  featuredProjects,
   hero,
+  homeContact,
   homeExperienceSection,
   homeResearch,
   homeVentures,
-  selectedWork,
-  skillsTitle,
+  stats,
 } from "@/data/home";
 import { getProject } from "@/data/projects";
-import { photos } from "@/data/site";
-import { skillGroups } from "@/data/skills";
-import { findImage, getImageSize } from "@/lib/images";
+import { skillGroups, techStackTitle } from "@/data/skills";
 
-// Follows docs/home-design.html.
+// Follows docs/home-design-v2.html.
 
-export default async function Home() {
-  const cutoutSrc = findImage(photos.cutout.image);
-  const cutoutSize = cutoutSrc ? await getImageSize(cutoutSrc) : null;
+/** Section heading with an optional link on the right, 28px above the content. */
+function SectionTop({ id, title, link }: { id: string; title: string; link?: { label: string; href: string } }) {
+  return (
+    <div className="mb-7 flex flex-wrap items-center justify-between gap-x-6 gap-y-1">
+      <SectionHeading id={id}>{title}</SectionHeading>
+      {link && <TextLink href={link.href}>{link.label}</TextLink>}
+    </div>
+  );
+}
 
+export default function Home() {
   return (
     <>
-      {/* Changed from docs/home-design.html: from 700px wide the photo sits beside the
-          text at 42% of the width; below that it is centred under the buttons. */}
-      <Section tone="accent" className="overflow-hidden">
-        <div className="grid items-end gap-x-[clamp(24px,4vw,56px)] split:grid-cols-[minmax(0,1fr)_42%]">
-          <div className="@container flex min-w-0 flex-col gap-6 self-center pt-[clamp(40px,6vw,88px)] pb-8 split:pb-[clamp(28px,6vw,88px)]">
-            <h1 className="text-hero font-semibold max-split:text-[length:clamp(28px,9.6cqi,36px)]">
-              {hero.heading[0]}
-              <br />
-              {hero.heading[1]}
+      <Section className="py-hero" labelledBy="hero-heading">
+        <div className="flex flex-wrap items-center gap-x-[clamp(40px,6vw,88px)] gap-y-10">
+          <div className="flex min-w-0 flex-[1_1_370px] flex-col gap-5">
+            <h1 id="hero-heading" className="text-hero font-semibold text-balance">
+              {hero.name}
             </h1>
-            <p className="max-w-[560px] text-[19px] leading-[1.65] text-pretty text-on-accent-soft">{hero.text}</p>
-            <div className="flex flex-wrap gap-3">
-              <Button href={hero.primary.href} variant="light">
-                {hero.primary.label}
-              </Button>
-              <Button href={hero.secondary.href} variant="outline">
+            <p className="text-lead font-medium text-accent">{hero.role}</p>
+            <p className="max-w-[560px] text-[18px] leading-[1.65] text-pretty text-muted">{hero.text}</p>
+            <div className="mt-2 flex flex-wrap gap-3">
+              <Button href={hero.primary.href}>{hero.primary.label}</Button>
+              <Button href={hero.secondary.href} variant="secondary">
                 {hero.secondary.label}
               </Button>
             </div>
           </div>
-          {cutoutSrc && cutoutSize && (
-            <div className="mx-auto w-full max-w-[300px] split:max-w-none split:pt-8">
-              <Image
-                src={cutoutSrc}
-                alt={photos.cutout.alt}
-                width={cutoutSize.width}
-                height={cutoutSize.height}
-                sizes="(min-width: 1440px) 504px, (min-width: 700px) 42vw, 300px"
-                className="block h-auto w-full"
-                preload
-              />
-            </div>
-          )}
+          <div className="relative aspect-[4/5] flex-[0_1_clamp(290px,34vw,400px)] overflow-hidden rounded-portrait">
+            <Image
+              src={hero.photo.src}
+              alt={hero.photo.alt}
+              fill
+              sizes="(min-width: 1180px) 400px, (min-width: 853px) 34vw, 290px"
+              className="object-cover"
+              preload
+            />
+          </div>
         </div>
       </Section>
 
-      <Section id="work" labelledBy="work-heading">
-        <div className="flex flex-col gap-stack">
-          <SectionHeading id="work-heading">{selectedWork.title}</SectionHeading>
-          {selectedWork.featured.map((entry, i) => (
-            <FeaturedWork key={entry.name} project={getProject(entry.name)} {...entry} reverse={i % 2 === 1} />
-          ))}
-          <div>
-            {selectedWork.more.map((entry) => (
-              <WorkRow key={entry.name} project={getProject(entry.name)} {...entry} />
+      <section aria-label="In numbers" className="border-y border-border bg-background-soft">
+        <div className="container-page">
+          <ul className="flex flex-wrap gap-x-8">
+            {stats.map((stat) => (
+              <li key={stat.label} className="flex flex-[1_1_150px] flex-col gap-1 py-[30px]">
+                <p className="text-stat font-semibold text-accent">{stat.value}</p>
+                <p className={metaText}>{stat.label}</p>
+              </li>
             ))}
-            <TextLink href={selectedWork.link.href}>{selectedWork.link.label}</TextLink>
-          </div>
+          </ul>
         </div>
+      </section>
+
+      <Section labelledBy="stack-heading">
+        <SectionTop id="stack-heading" title={techStackTitle} />
+        {skillGroups.map((group) => (
+          <div key={group.name} className={`flex flex-wrap gap-x-7 gap-y-2.5 py-4 ${rowLine}`}>
+            <h3 className="flex-[0_0_130px] text-[15px] leading-[38px] text-muted">{group.name}</h3>
+            <ul className="flex flex-[1_1_300px] flex-wrap gap-2.5">
+              {group.items.map((item) => (
+                <li
+                  key={item}
+                  className="inline-flex min-h-10 items-center gap-2 rounded-button border border-border bg-card px-[15px] text-[15px] font-medium"
+                >
+                  <TechIcon name={item} />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </Section>
 
-      <Section tone="soft" id="ventures" labelledBy="ventures-heading">
-        <Split
-          className="gap-y-6"
-          aside={
-            <>
-              <SectionHeading id="ventures-heading">{homeVentures.title}</SectionHeading>
-              <p className={metaText}>{homeVentures.meta}</p>
-            </>
-          }
-        >
-          <div className="flex flex-col gap-3.5">
-            <p className="text-[20px] leading-normal text-pretty">{homeVentures.lead}</p>
-            <p className={`${bodyText} text-muted`}>{homeVentures.text}</p>
-            <div>
-              <TextLink href={homeVentures.link.href}>{homeVentures.link.label}</TextLink>
-            </div>
-          </div>
-        </Split>
+      <Section tone="soft" id="projects" labelledBy="projects-heading">
+        <SectionTop id="projects-heading" title={featuredProjects.title} link={featuredProjects.link} />
+        <ul className={autoCardGrid}>
+          {featuredProjects.items.map((entry) => {
+            const project = getProject(entry.name);
+            const tech = entry.tech ?? project.tech;
+            return (
+              <li key={entry.name}>
+                <Card picture={<ProjectCardPicture project={project} />}>
+                  <p className={metaText}>{entry.label}</p>
+                  <h3 className="text-title-card font-semibold">{entry.title ?? project.name}</h3>
+                  <p className="text-[16px] leading-[1.65] text-pretty">{entry.text}</p>
+                  <CardSpacer />
+                  {tech && <p className={metaText}>{tech.join(", ")}</p>}
+                  <div>
+                    <TextLink href={project.link ?? "/projects"} srContext={project.name}>
+                      {entry.linkLabel}
+                    </TextLink>
+                  </div>
+                </Card>
+              </li>
+            );
+          })}
+        </ul>
       </Section>
 
       <Section id="research" labelledBy="research-heading">
-        <div className="grid items-center gap-x-wide gap-y-9 split:grid-cols-[minmax(0,4fr)_minmax(0,3fr)]">
-          <div className="flex min-w-0 flex-col gap-4">
+        <div className="flex flex-wrap items-center gap-x-[clamp(40px,6vw,80px)] gap-y-9">
+          <div className="relative aspect-[4/3] max-w-[560px] flex-[1_1_320px] overflow-hidden rounded-card">
+            <Image
+              src={homeResearch.photo.src}
+              alt={homeResearch.photo.alt}
+              fill
+              sizes="(min-width: 1240px) 560px, (min-width: 800px) 45vw, 92vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="flex min-w-0 flex-[1_1_340px] flex-col gap-3.5">
             <SectionHeading id="research-heading">{homeResearch.title}</SectionHeading>
             <h3 className="text-title-md font-semibold">{homeResearch.paper}</h3>
             <p className={`${bodyText} text-muted`}>{homeResearch.text}</p>
@@ -115,58 +138,68 @@ export default async function Home() {
               <TextLink href={homeResearch.link.href}>{homeResearch.link.label}</TextLink>
             </div>
           </div>
-          <div className="order-first split:order-none">
-            <FramedPhoto
-              src={homeResearch.photo.src}
-              alt={homeResearch.photo.alt}
-              sizes="(min-width: 1240px) 480px, (min-width: 700px) 40vw, 92vw"
-              imageClassName="saturate-[.85] contrast-[1.04]"
-            />
-          </div>
         </div>
       </Section>
 
-      <Section tone="soft" labelledBy="skills-heading">
-        <div className="flex flex-col gap-8">
-          <SectionHeading id="skills-heading">{skillsTitle}</SectionHeading>
-          <div className="grid gap-x-8 split:grid-cols-2 lg:grid-cols-4">
-            {skillGroups.map((group) => (
-              <div key={group.name} className={`flex min-w-0 flex-col gap-1.5 py-5 ${rowLine}`}>
-                <h3 className="text-title-sm font-semibold">{group.name}</h3>
-                <p className="text-base leading-[1.6] text-muted">{group.items.join(", ")}</p>
-              </div>
-            ))}
-          </div>
-        </div>
+      <Section tone="soft" id="certificates" labelledBy="certificates-heading">
+        <SectionTop id="certificates-heading" title={featuredCertificates.title} link={featuredCertificates.link} />
+        <ul className={autoCardGrid}>
+          {featuredCertificates.items.map((item) => (
+            <li key={item.title}>
+              <Card compact picture={<CertificatePicture src={item.image.src} alt={item.image.alt} />}>
+                <h3 className="text-title-sm font-semibold">{item.title}</h3>
+                <p className={metaText}>{item.text}</p>
+                <CardSpacer />
+                <div>
+                  <TextLink href={item.link.href} srContext={item.title}>
+                    {item.link.label}
+                  </TextLink>
+                </div>
+              </Card>
+            </li>
+          ))}
+        </ul>
       </Section>
 
       <Section id="experience" labelledBy="experience-heading">
-        <Split
-          aside={
-            <>
-              <SectionHeading id="experience-heading">{homeExperienceSection.title}</SectionHeading>
-              <div>
-                <TextLink href={homeExperienceSection.link.href}>{homeExperienceSection.link.label}</TextLink>
-              </div>
-            </>
-          }
-        >
+        <SectionTop id="experience-heading" title={homeExperienceSection.title} link={homeExperienceSection.link} />
+        <ul>
           {homeExperienceSection.rows.map((row) => (
-            <ListRow key={`${row.title}-${row.text}`} title={row.title} text={row.text} />
+            <li
+              key={`${row.title}-${row.text}`}
+              className={`flex flex-wrap items-baseline justify-between gap-x-6 gap-y-0.5 py-[17px] ${rowLine}`}
+            >
+              <div className="flex min-w-0 flex-[1_1_260px] flex-col gap-0.5">
+                <h3 className="text-title-sm font-semibold">{row.title}</h3>
+                <p className={metaText}>{row.text}</p>
+              </div>
+              <p className={metaText}>{row.dates}</p>
+            </li>
           ))}
-        </Split>
+        </ul>
       </Section>
 
-      {/* Drawn over the footer's top line, which the design leaves out here. */}
-      <Section tone="accent" id="contact" labelledBy="contact-heading" className="relative z-10 -mb-px py-section">
-        <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-7">
-          <div className="flex min-w-0 flex-[1_1_460px] flex-col gap-3">
-            <SectionHeading id="contact-heading">{contact.heading}</SectionHeading>
-            <p className={`${bodyText} text-on-accent-muted`}>{contact.intro}</p>
+      <Section tone="accent" id="ventures" labelledBy="ventures-heading">
+        <div className="flex flex-wrap items-center justify-between gap-x-16 gap-y-7">
+          <div className="flex min-w-0 max-w-[720px] flex-[1_1_480px] flex-col gap-3.5">
+            <SectionHeading id="ventures-heading">{homeVentures.title}</SectionHeading>
+            <p className="text-[18px] leading-[1.65] text-pretty text-on-navy-soft">{homeVentures.text}</p>
           </div>
-          <Button href={`mailto:${contact.email}`} variant="light" className="px-6">
-            {contact.buttonLabel}
+          <Button href={homeVentures.link.href} variant="light">
+            {homeVentures.link.label}
           </Button>
+        </div>
+      </Section>
+
+      <Section id="contact" labelledBy="contact-heading">
+        <div className="flex flex-wrap items-center justify-between gap-x-12 gap-y-6">
+          <div className="min-w-0 flex-[1_1_420px]">
+            <SectionHeading id="contact-heading" className="mb-2.5">
+              {homeContact.title}
+            </SectionHeading>
+            <p className={`${bodyText} text-muted`}>{contact.intro}</p>
+          </div>
+          <Button href={`mailto:${contact.email}`}>{contact.buttonLabel}</Button>
         </div>
       </Section>
     </>

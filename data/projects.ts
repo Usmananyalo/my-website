@@ -12,6 +12,8 @@ export type Project = {
   /** File name in public/images, without extension. */
   image?: string;
   imageAlt?: string;
+  /** Tailwind background class behind `image` in a card, if not the light panel. */
+  imageBackground?: string;
   /** Phone screens in public/images (file name without extension), shown side by side on a navy panel instead of `image`. */
   phoneScreens?: { image: string; alt: string }[];
   /** Recognition from the client: a short line (shown on /projects) and the certificate picture in public/. */
@@ -57,6 +59,7 @@ export const projects: Project[] = [
     link: "https://deejas-diversia.vercel.app/",
     image: "deejas",
     imageAlt: "DeeJas Diversia website home page",
+    imageBackground: "bg-deejas",
     recognition: {
       text: "Recognised by the client for the design, development and deployment of the website.",
       certificate: deejasCertificate,

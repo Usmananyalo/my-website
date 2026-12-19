@@ -135,13 +135,13 @@ export default function AboutPage() {
           aside={
             <div className="flex flex-col gap-2.5">
               <SectionHeading id="ventures-heading">{aboutVentures.title}</SectionHeading>
-              <p className="text-[15px] text-on-accent-muted">{aboutVentures.meta}</p>
+              <p className="text-[15px] text-on-navy-muted">{aboutVentures.meta}</p>
             </div>
           }
         >
           <div className="flex flex-col gap-[18px]">
             <p className="text-[19px] leading-[1.65] text-pretty">{aboutVentures.lead}</p>
-            <p className={`${bodyText} text-on-accent-muted`}>{aboutVentures.text}</p>
+            <p className={`${bodyText} text-on-navy-muted`}>{aboutVentures.text}</p>
           </div>
         </Split>
       </Section>

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-// Shared pieces for every page, following docs/home-design.html and
+// Shared pieces for every page, following docs/home-design-v2.html and
 // docs/about-design.html. Sizes and colours come from the tokens in app/globals.css.
 
 export const focusRing =
@@ -19,7 +19,7 @@ export const rowLine = "border-t border-border";
 const tones = {
   white: "bg-background",
   soft: "bg-background-soft",
-  accent: "bg-accent text-on-accent",
+  accent: "bg-navy text-on-navy",
 };
 
 export type Tone = keyof typeof tones;
@@ -153,14 +153,16 @@ export function TextLink({
 }
 
 const buttons = {
-  /** Navy button on a white background. */
-  solid: `bg-accent text-on-accent hover:bg-accent-hover ${focusRing}`,
+  /** Navy button. */
+  solid: `border border-navy bg-navy text-on-navy hover:bg-navy-hover ${focusRing}`,
+  /** Bordered button on the page background. */
+  secondary: `border border-border bg-card text-foreground hover:bg-background-soft ${focusRing}`,
   /** White button on navy. */
   light:
-    "bg-background text-foreground hover:bg-light-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-accent",
+    "bg-paper text-ink hover:bg-light-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy",
   /** Outlined button on navy. */
   outline:
-    "border border-on-accent-line text-on-accent hover:bg-on-accent/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-accent",
+    "border border-on-navy-line text-on-navy hover:bg-on-navy/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-on-navy",
 };
 
 export function Button({
@@ -174,7 +176,7 @@ export function Button({
   className?: string;
   children: React.ReactNode;
 }) {
-  const classes = `inline-flex min-h-12 items-center rounded-button px-[22px] text-[16px] font-medium transition-colors ${buttons[variant]} ${className}`;
+  const classes = `inline-flex min-h-[50px] items-center rounded-button px-6 text-[16px] font-medium transition-colors ${buttons[variant]} ${className}`;
   if (href.startsWith("/")) {
     return (
       <Link href={href} className={classes}>

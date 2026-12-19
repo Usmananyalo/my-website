@@ -3,6 +3,9 @@ export const siteUrl = "https://example.com";
 
 export const siteName = "Usman Anyalo Usman";
 
+/** Shorter name in the header, as in docs/home-design-v2.html. */
+export const headerName = "Usman Anyalo";
+
 /** Photos of the owner in public/images, without extension. */
 export const photos = {
   /** Cut-out on the navy homepage banner. */
