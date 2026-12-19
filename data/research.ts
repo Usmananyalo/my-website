@@ -1,3 +1,15 @@
+/**
+ * A picture in public/, shown in a 4:3 frame. A certificate shows whole; a
+ * photo fills the frame, with `focus` (CSS object-position) keeping faces in view.
+ */
+export type InfoPicture = {
+  src: string;
+  alt: string;
+  kind: "certificate" | "photo";
+  /** e.g. "50% 25%". Centre by default. */
+  focus?: string;
+};
+
 export type InfoItem = {
   /** Small text above the title, e.g. the issuer or organiser. */
   label?: string;
@@ -9,14 +21,15 @@ export type InfoItem = {
   link?: { label: string; href: string };
   /** A second action, such as an online credential verification link. */
   secondaryLink?: { label: string; href: string };
-  /** Certificate picture in public/, e.g. "/certificates/pcep.jpg". Hidden if the file is missing. */
-  image?: { src: string; alt: string };
-  /** Event photos in public/, shown small; a click opens the full picture. Missing files are skipped. */
-  photos?: { src: string; alt: string }[];
-  /** Pictures in public/ shown side by side at the same height (stacked on phones), never cropped. Missing files are skipped. */
-  pictures?: { src: string; alt: string }[];
-  /** One photo shown beside the text (below it on phones), never enlarged. The card spans the full row. */
-  feature?: { src: string; alt: string };
+  /** The first is shown large, the rest small below it. Missing files are skipped. */
+  pictures?: InfoPicture[];
+};
+
+/** Photo of the ISBCE 2026 presentation. */
+export const researchPhoto: InfoPicture = {
+  src: "/certificates/isbce-presenting.jpg",
+  alt: "Usman presenting his research at ISBCE 2026",
+  kind: "photo",
 };
 
 export const research: InfoItem = {
@@ -28,10 +41,14 @@ export const research: InfoItem = {
     "Paper presented at the International Social Business Conference and Exhibition (ISBCE 2026), Albukhary International University. Co-author: Leelavathi Rajamanickam.",
   description:
     "The study compares classification models for detecting phishing websites, using feature selection and explainable machine learning.",
-  feature: {
-    src: "/certificates/isbce-presenting.jpg",
-    alt: "Usman presenting his research at ISBCE 2026",
-  },
+  pictures: [
+    researchPhoto,
+    {
+      src: "/certificates/isbce-2026.jpg",
+      alt: "ISBCE 2026 Certificate of Presentation for Usman Anyalo Usman and Leelavathi Rajamanickam",
+      kind: "certificate",
+    },
+  ],
   link: { label: "View certificate", href: "/certificates/isbce-2026.jpg" },
 };
 

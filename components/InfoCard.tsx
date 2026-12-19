@@ -1,56 +1,56 @@
 import Image from "next/image";
 import ItemLink from "@/components/ItemLink";
-import PhotoStrip from "@/components/PhotoStrip";
-import PicturePair from "@/components/PicturePair";
-import { FramedPhoto, bodyText, metaText, rowLine } from "@/components/Editorial";
-import type { InfoItem } from "@/data/research";
-import { getImageSize, publicFile } from "@/lib/images";
+import { bodyText, focusRing, metaText, rowLine } from "@/components/Editorial";
+import type { InfoItem, InfoPicture } from "@/data/research";
+import { publicFile } from "@/lib/images";
 
-/** A certificate on a light panel, like a website screenshot on /projects. */
-async function Certificate({ src, alt, className = "mb-6" }: { src: string; alt: string; className?: string }) {
-  const file = publicFile(src);
-  const size = file ? await getImageSize(file) : null;
-  if (!file || !size) return null;
+/** Width of a card's large picture, for `sizes`: 3, 2 or 1 cards per row. */
+const largeSizes = "(min-width: 1240px) 360px, (min-width: 1024px) 30vw, (min-width: 700px) 45vw, 92vw";
+
+/**
+ * A picture in a 4:3 frame. A certificate shows whole on the soft background;
+ * a photo fills the frame. A click opens the full picture.
+ */
+function Frame({ picture, sizes }: { picture: InfoPicture; sizes: string }) {
+  const certificate = picture.kind === "certificate";
   return (
-    <div className={`flex aspect-[16/11] ${className} w-full items-center justify-center overflow-hidden rounded-frame bg-panel`}>
+    <a
+      href={picture.src}
+      target="_blank"
+      rel="noopener noreferrer"
+      className={`relative block aspect-[4/3] overflow-hidden rounded-frame border border-border bg-background-soft transition-opacity hover:opacity-90 ${focusRing}`}
+    >
       <Image
-        src={file}
-        alt={alt}
-        width={size.width}
-        height={size.height}
-        sizes="(min-width: 1240px) 560px, (min-width: 700px) 46vw, 92vw"
-        className="h-auto max-h-[86%] w-auto max-w-[86%] rounded-sm shadow-screen-soft"
+        src={picture.src}
+        alt={picture.alt}
+        fill
+        sizes={sizes}
+        className={certificate ? "object-contain p-[6%]" : "object-cover"}
+        style={!certificate && picture.focus ? { objectPosition: picture.focus } : undefined}
       />
-    </div>
+      <span className="sr-only"> (opens full picture in a new tab)</span>
+    </a>
   );
 }
 
-/**
- * One achievement, with a thin line above. A `feature` photo, or `wide` (the
- * only item in its group), makes it span the full row.
- */
-export default function InfoCard({ item, wide = false }: { item: InfoItem; wide?: boolean }) {
-  const feature = item.feature && publicFile(item.feature.src) ? item.feature : null;
-  /** A lone certificate sits beside the text instead of above it. */
-  const sideCertificate = wide && !feature && item.image;
+/** One achievement: its pictures (the first large, the rest small below it), then the text. */
+export default function InfoCard({ item }: { item: InfoItem }) {
+  const pictures = (item.pictures ?? []).filter((picture) => publicFile(picture.src));
+  const [main, ...more] = pictures;
 
   return (
-    <li
-      className={`min-w-0 pt-6 ${rowLine} ${
-        feature
-          ? "flex flex-col gap-6 split:col-span-2 split:flex-row split:items-start split:gap-wide"
-          : sideCertificate
-            ? "grid gap-x-mid split:col-span-2 split:grid-cols-2 split:items-center"
-            : `flex flex-col ${wide ? "split:col-span-2" : ""}`
-      }`}
-    >
-      {sideCertificate && item.image && (
-        <Certificate src={item.image.src} alt={item.image.alt} className="mb-6 split:mb-0" />
+    <li className={`flex min-w-0 flex-col pt-6 ${rowLine}`}>
+      {main && <Frame picture={main} sizes={largeSizes} />}
+      {more.length > 0 && (
+        <ul className="mt-3 grid grid-cols-4 gap-3">
+          {more.map((picture) => (
+            <li key={picture.src}>
+              <Frame picture={picture} sizes="120px" />
+            </li>
+          ))}
+        </ul>
       )}
-      <div className="flex min-w-0 flex-1 flex-col">
-        {item.image && !sideCertificate && <Certificate src={item.image.src} alt={item.image.alt} />}
-        {item.pictures && <PicturePair pictures={item.pictures} />}
-        {item.photos && <PhotoStrip photos={item.photos} />}
+      <div className={`flex flex-col ${main ? "mt-5" : ""}`}>
         {item.label && <p className={metaText}>{item.label}</p>}
         <h3 className={`text-title-md font-semibold text-balance ${item.label ? "mt-1" : ""}`}>{item.title}</h3>
         {item.date && <p className={`mt-1 ${metaText}`}>{item.date}</p>}
@@ -65,16 +65,6 @@ export default function InfoCard({ item, wide = false }: { item: InfoItem; wide?
           </div>
         )}
       </div>
-      {feature && (
-        <div className="w-full split:w-2/5 split:max-w-[480px] split:shrink-0">
-          <FramedPhoto
-            src={feature.src}
-            alt={feature.alt}
-            sizes="(min-width: 700px) 480px, 92vw"
-            imageClassName="saturate-[.85] contrast-[1.04]"
-          />
-        </div>
-      )}
     </li>
   );
 }

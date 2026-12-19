@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import InfoCard from "@/components/InfoCard";
-import { PageHeader, Section, SectionHeading } from "@/components/Editorial";
+import { PageHeader, Section, SectionHeading, TextLink } from "@/components/Editorial";
 import { achievementGroups } from "@/data/achievements";
 import { pageDescriptions } from "@/data/site";
 
@@ -14,13 +14,28 @@ export default function AchievementsPage() {
 
   return (
     <>
-      <PageHeader title="Achievements" />
+      <PageHeader title="Achievements">
+        <nav aria-label="Achievement groups" className="mt-6">
+          <ul className="flex flex-wrap gap-x-6">
+            {groups.map((group) => (
+              <li key={group.id}>
+                <TextLink href={`#${group.id}`}>{group.title}</TextLink>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </PageHeader>
       {groups.map((group, i) => (
-        <Section key={group.id} tone={i % 2 === 0 ? "soft" : "white"} labelledBy={`${group.id}-heading`}>
+        <Section
+          key={group.id}
+          id={group.id}
+          tone={i % 2 === 0 ? "soft" : "white"}
+          labelledBy={`${group.id}-heading`}
+        >
           <SectionHeading id={`${group.id}-heading`}>{group.title}</SectionHeading>
-          <ul className="mt-8 grid gap-x-mid gap-y-10 split:grid-cols-2">
+          <ul className="mt-8 grid gap-x-mid gap-y-12 split:grid-cols-2 lg:grid-cols-3">
             {group.items.map((item) => (
-              <InfoCard key={item.title} item={item} wide={group.items.length === 1} />
+              <InfoCard key={item.title} item={item} />
             ))}
           </ul>
         </Section>

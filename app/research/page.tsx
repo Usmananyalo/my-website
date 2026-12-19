@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import ItemLink from "@/components/ItemLink";
 import { FramedPhoto, PageHeader, Section, SectionHeading, Split, bodyText, metaText, rowLine } from "@/components/Editorial";
 import { getProject } from "@/data/projects";
-import { research, researchPage } from "@/data/research";
+import { research, researchPage, researchPhoto } from "@/data/research";
 import { pageDescriptions } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -29,11 +29,11 @@ export default function ResearchPage() {
               <ItemLink label={research.link.label} href={research.link.href} context={research.title} />
             )}
           </div>
-          {research.feature && (
+          {researchPhoto && (
             <div className="min-w-0">
               <FramedPhoto
-                src={research.feature.src}
-                alt={research.feature.alt}
+                src={researchPhoto.src}
+                alt={researchPhoto.alt}
                 sizes="(min-width: 1240px) 480px, (min-width: 700px) 40vw, 92vw"
               />
             </div>

@@ -2,7 +2,7 @@ import { certifications } from "@/data/achievements";
 import { deansList, degree } from "@/data/education";
 import { findRole, leadership as allLeadership, work } from "@/data/experience";
 import type { WorkEntry } from "@/data/home";
-import { research, researchPage } from "@/data/research";
+import { researchPhoto, researchPage } from "@/data/research";
 import { ngFirstTech, venturesPage } from "@/data/ventures";
 
 // Text for the About page (docs/about-design.html). Facts such as dates,
@@ -73,7 +73,7 @@ const lowerFirst = (text: string) => text.charAt(0).toLowerCase() + text.slice(1
 
 export const aboutResearch = {
   title: "Research and academic interests",
-  photo: research.feature,
+  photo: researchPhoto,
   paragraphs: [
     "With my co-author, Leelavathi Rajamanickam, I presented a paper at ISBCE 2026 that compares classification models for detecting phishing websites, using feature selection and explainable machine learning.",
     "I also built a model that predicts whether an NBA rookie’s career will last five years, reaching 72% test accuracy.",
