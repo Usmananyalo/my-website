@@ -103,6 +103,24 @@ export const certifications: InfoItem[] = [
 
 export const workshopsAndTraining: InfoItem[] = [
   {
+    label: "IBM / Coursera",
+    title: "Introduction to HTML, CSS, & JavaScript",
+    date: "25 December 2026",
+    detail: "Online course.",
+    pictures: [{ src: "/certificates/ibm-html-css-javascript.jpg", alt: "IBM course certificate for Introduction to HTML, CSS, & JavaScript from Coursera, issued to Usman Anyalo Usman", kind: "certificate" }],
+    link: { label: "View certificate", href: "/certificates/ibm-html-css-javascript.jpg" },
+    secondaryLink: { label: "Verify credential", href: "https://coursera.org/verify/BERSP9HB8EF6" },
+  },
+  {
+    label: "IBM / Coursera",
+    title: "Introduction to Software Engineering",
+    date: "3 November 2026",
+    detail: "Online course.",
+    pictures: [{ src: "/certificates/ibm-software-engineering.jpg", alt: "IBM course certificate for Introduction to Software Engineering from Coursera, issued to Usman Anyalo Usman", kind: "certificate" }],
+    link: { label: "View certificate", href: "/certificates/ibm-software-engineering.jpg" },
+    secondaryLink: { label: "Verify credential", href: "https://coursera.org/verify/31Z7YSVCU83Y" },
+  },
+  {
     label: "UDZ International Institute",
     title: "Design Mastery: From Skillset to Income",
     date: "October 2025",
