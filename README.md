@@ -13,7 +13,7 @@ My personal portfolio website: projects, ventures, research and achievements.
 
 ## Features
 
-- 7 main pages: Home, About, Projects, Ventures, Research, Achievements and Contact (plus an Experience page linked from the footer)
+- 8 pages: Home, About, Projects, Ventures, Research, Achievements, Contact and Experience
 - Dark mode
 - Responsive layout for phones, tablets and desktops
 - Content kept in data files (`data/`), separate from the components (`components/`), so text can be updated without touching the layout

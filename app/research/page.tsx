@@ -4,11 +4,9 @@ import { FramedPhoto, PageHeader, Section, SectionHeading, Split, bodyText, meta
 import { getProject } from "@/data/projects";
 import { research, researchPage, researchPhoto } from "@/data/research";
 import { pageDescriptions } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Research",
-  description: pageDescriptions.research,
-};
+export const metadata: Metadata = pageMetadata({ path: "/research", title: "Research", description: pageDescriptions.research });
 
 export default function ResearchPage() {
   const project = getProject(researchPage.project.projectName);

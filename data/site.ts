@@ -1,5 +1,5 @@
-// Placeholder: replace with the real domain before launch.
-export const siteUrl = "https://example.com";
+// The live address. Used for canonical links, Open Graph, the sitemap and robots.txt.
+export const siteUrl = "https://usmananyalo.vercel.app";
 
 export const siteName = "Usman Anyalo Usman";
 

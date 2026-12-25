@@ -4,12 +4,10 @@ import ItemLink from "@/components/ItemLink";
 import { PageHeader, Section, SectionHeading, Split, bodyText, metaText, rowLine } from "@/components/Editorial";
 import { getImageSize, publicFile } from "@/lib/images";
 import { pageDescriptions } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 import { ventureGroups, ventures, venturesPage, type Venture } from "@/data/ventures";
 
-export const metadata: Metadata = {
-  title: "Ventures",
-  description: pageDescriptions.ventures,
-};
+export const metadata: Metadata = pageMetadata({ path: "/ventures", title: "Ventures", description: pageDescriptions.ventures });
 
 async function VentureEntry({ venture, label }: { venture: Venture; label: string }) {
   const imageSrc = venture.image ? publicFile(venture.image.src) : null;

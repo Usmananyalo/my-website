@@ -26,14 +26,12 @@ import {
 import { contact, socialLinks } from "@/data/contact";
 import { getProject } from "@/data/projects";
 import { pageDescriptions, photos } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 import { findImage } from "@/lib/images";
 
 // Follows docs/about-design.html.
 
-export const metadata: Metadata = {
-  title: "About",
-  description: pageDescriptions.about,
-};
+export const metadata: Metadata = pageMetadata({ path: "/about", title: "About", description: pageDescriptions.about });
 
 export default function AboutPage() {
   const portraitSrc = findImage(photos.portrait.image);

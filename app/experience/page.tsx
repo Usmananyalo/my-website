@@ -4,11 +4,9 @@ import { PageHeader, Section, SectionHeading, Split } from "@/components/Editori
 import { educationItems } from "@/data/education";
 import { leadership, work } from "@/data/experience";
 import { pageDescriptions } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Experience",
-  description: pageDescriptions.experience,
-};
+export const metadata: Metadata = pageMetadata({ path: "/experience", title: "Experience", description: pageDescriptions.experience });
 
 const sections = [
   { id: "work", title: "Work", items: work, descriptions: true },

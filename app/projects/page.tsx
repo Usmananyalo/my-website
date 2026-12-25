@@ -5,11 +5,9 @@ import { PageHeader, Section, SectionHeading, TextLink, metaText } from "@/compo
 import { ProjectCardPicture } from "@/components/ProjectPicture";
 import { clientCertificateLabel, projectGroups, projects } from "@/data/projects";
 import { pageDescriptions } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Projects",
-  description: pageDescriptions.projects,
-};
+export const metadata: Metadata = pageMetadata({ path: "/projects", title: "Projects", description: pageDescriptions.projects });
 
 // Every project is an equal card, as on the homepage (docs/home-design-v2.html).
 // A project without a picture shows its name on a navy panel.

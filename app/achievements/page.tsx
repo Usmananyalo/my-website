@@ -4,11 +4,9 @@ import InfoCard from "@/components/InfoCard";
 import { PageHeader, Section, SectionHeading, TextLink } from "@/components/Editorial";
 import { achievementGroups } from "@/data/achievements";
 import { pageDescriptions } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Achievements",
-  description: pageDescriptions.achievements,
-};
+export const metadata: Metadata = pageMetadata({ path: "/achievements", title: "Achievements", description: pageDescriptions.achievements });
 
 export default function AchievementsPage() {
   const groups = achievementGroups.filter((group) => group.items.length > 0);

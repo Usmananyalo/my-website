@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { ListRow, PageHeader, Section, SectionHeading, Split, TextLink, bodyText } from "@/components/Editorial";
 import { contact, socialLinks } from "@/data/contact";
 import { pageDescriptions } from "@/data/site";
+import { pageMetadata } from "@/lib/metadata";
 
-export const metadata: Metadata = {
-  title: "Contact",
-  description: pageDescriptions.contact,
-};
+export const metadata: Metadata = pageMetadata({ path: "/contact", title: "Contact", description: pageDescriptions.contact });
 
 const links = [
   { label: "Email", href: `mailto:${contact.email}`, text: contact.email },

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Button, Section, SectionHeading, TextLink, bodyText, metaText, rowLine } from "@/components/Editorial";
 import { Card, CardSpacer, CertificatePicture, autoCardGrid } from "@/components/Card";
@@ -15,7 +16,11 @@ import {
   stats,
 } from "@/data/home";
 import { getProject } from "@/data/projects";
+import { pageDescriptions } from "@/data/site";
 import { skillGroups, techStackTitle } from "@/data/skills";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata: Metadata = pageMetadata({ path: "/", description: pageDescriptions.home });
 
 // Follows docs/home-design-v2.html.
 
