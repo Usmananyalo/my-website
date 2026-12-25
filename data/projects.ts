@@ -85,6 +85,14 @@ export const projects: Project[] = [
     imageAlt: "Screenshot of the NBA Rookie Career Prediction project",
   },
   {
+    name: "AI-Based Smart Printing Management and Paper Waste Reduction System",
+    type: "Prototype, group project",
+    description:
+      "A working prototype with a student quota dashboard, admin analytics, usage forecasting, unusual-usage alerts and rule-based waste-reduction tips, built with sample data and not connected to a real print server. AIU Software Engineering group project (Group 18) with Sabahudin Shinwari and Barakat Bukola Alli. I built the system.",
+    group: "main",
+    tech: ["Python", "Django", "PostgreSQL", "Scikit-learn", "Docker"],
+  },
+  {
     name: "Library Management System",
     type: "Academic project",
     description:
@@ -95,13 +103,6 @@ export const projects: Project[] = [
     name: "AI-Powered IT Support and Asset Management System",
     type: "In progress",
     description: "Support requests, troubleshooting and asset tracking.",
-    group: "planned",
-  },
-  {
-    name: "AI-Based Smart Printing Management System",
-    type: "Academic group project · Planned, awaiting approval",
-    description:
-      "System design and planning for print tracking, paper forecasting and waste reduction.",
     group: "planned",
   },
 ];
